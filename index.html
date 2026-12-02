@@ -226,6 +226,27 @@ a.video:hover span{text-decoration:underline;text-underline-offset:4px}
 .next strong{font-size:clamp(22px,2.6vw,28px);font-weight:600;letter-spacing:-.02em}
 .next .arr{font-size:22px;color:var(--soft);transition:transform .2s}
 .next:hover .arr{transform:translateX(5px);color:var(--ink)}
+.ct-top{padding-block:clamp(28px,5vw,56px) clamp(24px,4vw,40px);max-width:720px}
+.ct-top h1{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-bottom:18px}
+.ct-top p{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:60ch}
+.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ct-card{border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.ct-k{font-size:14px;color:var(--soft)}
+.ct-v{font-size:clamp(17px,1.7vw,20px);font-weight:600;overflow-wrap:anywhere}
+.ct-card p{color:var(--soft);font-size:15px;margin:2px 0 14px}
+.ct-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ct-b .sl{margin-top:0;min-height:42px}
+.ct-btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer}
+.ct-btn:hover{border-color:var(--ink)}
+.ct-btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ct-btn.pri:hover{opacity:.88}
+.ct-sec{border-top:1px solid var(--line);margin-top:clamp(36px,5vw,56px);padding-top:clamp(28px,4vw,40px)}
+.ct-sec h2{font-size:22px;margin-bottom:18px}
+.ct-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.ct-list h3{font-size:16px;margin-bottom:4px}
+.ct-list p{color:var(--soft)}
+.ct-where{color:var(--soft);border-top:1px solid var(--line);margin-top:clamp(32px,4vw,48px);padding-block:22px clamp(32px,5vw,56px)}
+@media(max-width:640px){.ct-grid,.ct-list{grid-template-columns:minmax(0,1fr)}}
 .ab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,64px);padding-block:12px clamp(36px,5vw,56px)}
 .ab-top h1{font-size:clamp(32px,4vw,44px);font-weight:500;margin-bottom:16px}
 .ab-top p{font-size:17px;max-width:62ch}
@@ -287,7 +308,7 @@ footer .links-row>span{flex-basis:100%}
 <body>
 <header class="top"><div class="wrap"><nav>
   <a class="me" href="#">Bar Shalev Merin</a>
-  <div class="links"><a href="#" id="nav-work">Work</a><a href="#about" id="nav-about">About</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#" id="nav-work">Work</a><a href="#about" id="nav-about">About</a><a href="#contact" id="nav-contact">Contact</a></div>
 </nav></div></header>
 
 <main id="home">
@@ -336,6 +357,26 @@ footer .links-row>span{flex-basis:100%}
   </div>
 </main>
 
+<main id="contactp" hidden>
+  <div class="wrap">
+    <header class="ct-top">
+      <h1>Let's talk.</h1>
+      <p>I'm looking for Summer 2027 product, program and consulting internships, and I'm always happy to talk about NetNote, AI or something you're building. Email is the fastest way to reach me.</p>
+    </header>
+    <div class="ct-grid" id="ctgrid"></div>
+    <section class="ct-sec">
+      <h2>Good reasons to reach out</h2>
+      <div class="ct-list">
+        <div><h3>Internships</h3><p>Summer 2027 roles in product, program management or consulting. My resume is one click away.</p></div>
+        <div><h3>NetNote at your event</h3><p>Running a conference, club night or mixer? NetNote can be the networking tool for it.</p></div>
+        <div><h3>Workshops</h3><p>I teach hands-on sessions on AI, vibe coding and automation for clubs and classes.</p></div>
+        <div><h3>Building something</h3><p>If you're working on something with AI, I'd like to hear about it.</p></div>
+      </div>
+    </section>
+    <p class="ct-where">Based in the Boston area during the school year, and in Redmond, Washington otherwise. Happy to grab coffee around Boston.</p>
+  </div>
+</main>
+
 <main id="case" hidden></main>
 
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-label="Slides">
@@ -345,7 +386,7 @@ footer .links-row>span{flex-basis:100%}
   <div class="vw-bot"><button type="button" id="vw-p" aria-label="Previous slide">&larr;</button><span id="vw-c">1 / 1</span><button type="button" id="vw-n" aria-label="Next slide">&rarr;</button></div>
 </div>
 
-<footer id="contact">
+<footer id="footer">
   <div class="wrap">
     <div><h2>Get in touch</h2><p>The fastest way to reach me is email or LinkedIn.</p></div>
     <div class="links-row" id="foot"></div>
@@ -477,6 +518,17 @@ document.getElementById("mini").innerHTML = MINI.map(([t,d])=>`<div><h3>${esc(t)
 document.getElementById("cta").innerHTML = contact() + `<a href="#about">About me</a>`;
 document.getElementById("cta2").innerHTML = contact();
 document.getElementById("foot").innerHTML = `<span style="display:inline-flex;align-items:center;min-height:44px">${esc(ME.email)}</span>` + contact();
+const CARDS = [
+ ["Email", ME.email, "The best way to reach me.", `<a class="ct-btn pri" href="mailto:${esc(ME.email)}">Email me</a><button class="ct-btn cp" type="button" data-copy="${esc(ME.email)}">Copy</button>`],
+ ["LinkedIn", "linkedin.com/in/barmerin", "Connect or message me there.", `<a class="ct-btn" href="${esc(ME.linkedin)}" target="_blank" rel="noopener">Open LinkedIn</a>`],
+ ["NetNote and events", "bar@netnoteapp.com", "For NetNote partnerships and running it at your event.", `<a class="ct-btn" href="mailto:bar@netnoteapp.com">Email NetNote</a><button class="ct-btn cp" type="button" data-copy="bar@netnoteapp.com">Copy</button>`],
+ ["Resume and code", "github.com/BarTheGreat", "My resume, and the code behind some of these projects.", `<button class="ct-btn sl rs" type="button" data-deck="resume" data-n="1" data-t="Resume" data-portrait="1" data-pdf="${esc(ME.resumePdf)}">View resume</button><a class="ct-btn" href="${esc(ME.github)}" target="_blank" rel="noopener">GitHub</a>`]
+];
+document.getElementById("ctgrid").innerHTML = CARDS.map(([t,v,d,b])=>`<div class="ct-card"><span class="ct-k">${esc(t)}</span><span class="ct-v">${esc(v)}</span><p>${esc(d)}</p><div class="ct-b">${b}</div></div>`).join("");
+document.addEventListener("click", async e => { const c = e.target.closest(".cp"); if (!c) return;
+  const v = c.dataset.copy; let ok = false;
+  try { await navigator.clipboard.writeText(v); ok = true; } catch(_) { const t=document.createElement("textarea"); t.value=v; t.style.position="fixed"; t.style.opacity="0"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); }
+  c.textContent = ok ? "Copied" : "Copy failed"; setTimeout(()=>{ c.textContent = "Copy"; }, 1600); });
 const jobHTML = ([r,o,w,d])=>`<div class="job"><h3>${esc(r)}</h3><span class="when">${esc(w)}</span><span class="org">${esc(o)}</span><p>${esc(d)}</p></div>`;
 document.getElementById("jobs").innerHTML = JOBS.map(jobHTML).join("");
 document.getElementById("lead").innerHTML = LEAD.map(jobHTML).join("");
@@ -564,19 +616,19 @@ function caseHTML(p){
   </div>`;
 }
 
-const home = document.getElementById("home"), cs = document.getElementById("case"), ab = document.getElementById("aboutp");
+const home = document.getElementById("home"), cs = document.getElementById("case"), ab = document.getElementById("aboutp"), ct = document.getElementById("contactp"), nc = document.getElementById("nav-contact");
 const nw = document.getElementById("nav-work"), na = document.getElementById("nav-about");
 let lastY = 0, view = "home";
 function route(){
   const id = location.hash.slice(1), p = P.find(x=>x.id===id);
-  if (id === "contact") { document.getElementById("contact").scrollIntoView(); return; }
   if (view === "home") lastY = window.scrollY;
   const prev = view;
-  home.hidden = cs.hidden = ab.hidden = true;
+  home.hidden = cs.hidden = ab.hidden = ct.hidden = true;
   if (p) { cs.innerHTML = caseHTML(p); cs.hidden = false; view = "case"; document.title = p.name + " | Bar Shalev Merin"; window.scrollTo(0,0); }
+  else if (id === "contact") { ct.hidden = false; view = "contact"; document.title = "Contact | Bar Shalev Merin"; window.scrollTo(0,0); }
   else if (id === "about") { ab.hidden = false; view = "about"; document.title = "About | Bar Shalev Merin"; window.scrollTo(0,0); }
   else { home.hidden = false; view = "home"; document.title = "Bar Shalev Merin"; window.scrollTo(0, prev==="home"?0:lastY); }
-  nw.classList.toggle("on", view!=="about"); na.classList.toggle("on", view==="about");
+  nw.classList.toggle("on", view==="home"||view==="case"); na.classList.toggle("on", view==="about"); nc.classList.toggle("on", view==="contact");
 }
 window.addEventListener("hashchange", route);
 const topBar=document.querySelector(".top"); const onScroll=()=>topBar.classList.toggle("sc", window.scrollY>4); window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
