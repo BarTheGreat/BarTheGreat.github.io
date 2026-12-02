@@ -65,8 +65,8 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6p
 .tile{display:block;text-decoration:none}
 .tile.wide .cover.cimg,.cover.cimg{padding:0;aspect-ratio:auto;min-height:0;display:block}
 .cover.cimg img{display:block;width:100%;height:auto}
-.cover.cimg .cph{position:absolute;height:auto;filter:drop-shadow(0 14px 22px rgba(60,30,110,.22));transition:transform .45s ease}
-.tile:hover .cover.cimg .cph{transform:translateY(-8px)}
+.cover.cimg .cph{position:absolute;height:auto;filter:drop-shadow(0 14px 22px rgba(60,30,110,.22));transform:translateY(10px);transition:transform .45s ease}
+.tile:hover .cover.cimg .cph{transform:translateY(0)}
 .tile.wide{grid-column:1/-1}
 .cover{position:relative;background:var(--t);border-radius:14px;aspect-ratio:3/2;overflow:hidden;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between}
 .tile.wide .cover{aspect-ratio:auto;min-height:clamp(260px,30vw,340px)}
