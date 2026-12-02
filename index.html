@@ -53,6 +53,9 @@ nav .links a:hover,nav .links a.on{color:var(--ink)}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 .intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start;padding-block:clamp(32px,6vw,80px) clamp(32px,5vw,56px)}
 @media(min-width:641px){.intro{align-items:center;row-gap:0}.intro>div:last-child{display:contents}.intro .photo{grid-row:1}.intro h1{grid-column:2;grid-row:1;margin:0}.intro p{grid-column:1/-1;margin-top:clamp(22px,3vw,32px);max-width:64ch}.intro .links-row{grid-column:1/-1}}
+.intro h1{position:relative;width:fit-content;max-width:100%;justify-self:start;background:#f0efec;border-radius:28px 28px 28px 8px;padding:clamp(16px,2.2vw,26px) clamp(20px,2.8vw,34px);margin:0}
+.intro h1::before{content:"";position:absolute;left:-12px;bottom:14px;width:26px;height:22px;background:#f0efec;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-left-radius:4px}
+.intro .photo{box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
 .photo{width:clamp(120px,14vw,176px);aspect-ratio:1;border-radius:50%;background:var(--panel);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-weight:500;font-size:clamp(22px,2.6vw,30px)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo.big{width:100%;max-width:300px;aspect-ratio:4/5;border-radius:18px;font-size:56px}
@@ -273,7 +276,8 @@ a.video:hover span{text-decoration:underline;text-underline-offset:4px}
 .intro{grid-template-columns:92px minmax(0,1fr);column-gap:14px;row-gap:0;padding-block:14px 26px;align-items:center}
 .intro .photo{width:92px;font-size:22px}
 .intro>div:last-child{display:contents}
-.intro h1{font-size:26px;grid-column:2}
+.intro h1{font-size:22px;grid-column:2;padding:12px 16px;border-radius:20px 20px 20px 6px}
+.intro h1::before{left:-9px;bottom:10px;width:18px;height:16px}
 .intro p{grid-column:1/-1;font-size:16px;margin-top:14px}
 .intro .links-row{grid-column:1/-1;gap:0 20px;margin-top:8px}
 .cover{aspect-ratio:auto;min-height:190px}
@@ -322,7 +326,7 @@ footer .links-row>span{flex-basis:100%}
     <header class="intro">
       <div class="photo" id="photo-s">BS</div>
       <div>
-        <h1>Hi, I'm Bar. Here's what I've been building.</h1>
+        <h1>Hi, I'm Bar.<br>Here's what I've been building.</h1>
         <p>I'm a junior at Bentley, and every project here started with a problem in my own life, like forgetting the people I met at my first conference, or spending hours on hold with my insurance. Each one is at a different stage. Some stayed prototypes, and one became a company with over 1,000 users: <strong>NetNote</strong>.</p>
         <div class="links-row" id="cta"></div>
       </div>
