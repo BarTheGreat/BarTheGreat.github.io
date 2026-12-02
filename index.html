@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Shalev Merin</title>
+<meta name="description" content="Bar Shalev Merin, junior at Bentley University and co-founder and CEO of NetNote. AI products, working prototypes and the workshops I teach.">
+<link rel="canonical" href="https://barthegreat.github.io/">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://barthegreat.github.io/">
+<meta property="og:title" content="Bar Shalev Merin">
+<meta property="og:description" content="Bar Shalev Merin, junior at Bentley University and co-founder and CEO of NetNote. AI products, working prototypes and the workshops I teach.">
+<meta property="og:image" content="https://barthegreat.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bar Shalev Merin">
+<meta name="twitter:description" content="Bar Shalev Merin, junior at Bentley University and co-founder and CEO of NetNote. AI products, working prototypes and the workshops I teach.">
+<meta name="twitter:image" content="https://barthegreat.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='36' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal and calm, written by a person, not a template
+   IDEA a set of project covers, like a shelf of notebooks: soft colour, the name, one simple mark
+   PICTURE each project's cover: a light tint with a single line drawing in its own colour
+   COLOUR always light: white ground, soft ink, one pale tint and one deeper accent per project
+   TYPE Geist throughout, medium weights, no heavy display type
+   LAYOUT laptop: short intro, wide NetNote cover, two-column grid; case study is text left, facts right; phone: one column */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1d1f;--soft:#6b6b70;--line:#ebebeb;--panel:#f7f7f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav .me{font-weight:600}
+nav .links{display:flex;flex-wrap:wrap;gap:0 22px}
+nav .links a{color:var(--soft)}
+nav .links a:hover,nav .links a.on{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start;padding-block:clamp(32px,6vw,80px) clamp(32px,5vw,56px)}
+.photo{width:clamp(96px,11vw,136px);aspect-ratio:1;border-radius:50%;background:var(--panel);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-weight:500;font-size:clamp(22px,2.6vw,30px)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.big{width:100%;max-width:300px;aspect-ratio:4/5;border-radius:18px;font-size:56px}
+.intro h1{font-size:clamp(30px,4vw,44px);font-weight:500}
+.intro p{font-size:18px;color:var(--soft);max-width:58ch;margin-top:14px}
+.intro p strong{color:var(--ink);font-weight:500}
+.links-row{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:18px}
+.links-row a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px}
+.links-row a:hover{text-decoration-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(18px,2.4vw,28px);padding-bottom:clamp(48px,7vw,88px)}
+.tile{display:block;text-decoration:none}
+.tile.wide{grid-column:1/-1}
+.cover{position:relative;background:var(--t);border-radius:14px;aspect-ratio:3/2;overflow:hidden;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between}
+.tile.wide .cover{aspect-ratio:auto;min-height:clamp(260px,30vw,340px)}
+.cover .yr{font-size:14px;color:var(--a);font-weight:500;position:relative}
+.cover .nm{position:relative;max-width:100%}
+.cover .nm h3{display:block;margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.cover .nm span{display:block;color:var(--a);font-weight:500;margin-top:6px}
+.cover svg{position:absolute;right:clamp(18px,3vw,32px);top:clamp(18px,3vw,32px);width:34%;max-width:200px;transition:transform .5s ease}
+.tile:hover .cover svg{transform:rotate(-4deg) scale(1.04)}
+.cover.has{justify-content:flex-start}
+.cover.has .nm{margin-top:4px}
+.cover.has:not(.ph) .nm h3{font-size:clamp(24px,2.6vw,32px)}
+.peek{position:absolute;left:9%;right:9%;top:44%;border-radius:10px 10px 0 0;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(20,20,30,.16),0 0 0 1px rgba(20,20,30,.06);transition:transform .45s ease}
+.peek .bar,.frame .bar{display:flex;align-items:center;gap:5px;height:18px;padding:0 9px;background:#f3f3f1;border-bottom:1px solid #e6e6e3}
+.peek .bar i,.frame .bar i{width:7px;height:7px;border-radius:50%;background:#d6d6d2}
+.peek img{display:block;width:100%;height:auto}
+.tile:hover .peek{transform:translateY(-6px)}
+.cover.ph{justify-content:space-between}
+.cover.ph .nm{max-width:48%}
+.phones{position:absolute;right:6%;top:12%;display:flex;gap:clamp(12px,1.6vw,22px);transition:transform .45s ease}
+.phones img{display:block;width:clamp(120px,13vw,178px);height:auto;border-radius:20px;box-shadow:0 14px 34px rgba(20,20,30,.18)}
+.phones img:nth-child(2){margin-top:28px}
+.tile:hover .phones{transform:translateY(-6px)}
+.shotband{display:grid;place-items:center;padding:clamp(18px,4vw,48px) clamp(14px,5vw,64px);min-height:0}
+.gl{display:block;padding:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit}
+.gl:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+.frame{width:min(100%,980px);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(20,20,30,.16),0 0 0 1px rgba(20,20,30,.06)}
+.frame img{display:block;width:100%;height:auto}
+.phs{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,3vw,36px)}
+.phs .gl img{display:block;width:clamp(130px,22vw,230px);height:auto;border-radius:22px;box-shadow:0 16px 38px rgba(20,20,30,.18)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-top:6px}
+.gal figure{margin:0}
+.gal .gl{width:100%;border-radius:10px;overflow:hidden;background:var(--t);box-shadow:0 0 0 1px var(--line)}
+.gal .gl img{display:block;width:100%;height:auto;transition:transform .3s}
+.gal .gl:hover img{transform:scale(1.02)}
+.gal .gl.tall{display:grid;place-items:center;padding:14px 0}
+.gal .gl.tall img{width:auto;max-width:70%;max-height:320px;border-radius:14px}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.45}
+.cap{padding-top:14px}
+.cap p{color:var(--soft);max-width:58ch}
+.cap .go{display:inline-block;margin-top:8px;font-weight:500;font-size:15px}
+.tile:hover .go{text-decoration:underline;text-underline-offset:4px}
+.ws{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:28px}
+.ws>div>h2{font-size:22px}
+.ws>div>p{color:var(--soft);margin-top:6px;font-size:15px;max-width:30ch}
+.wrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;padding-block:18px;border-top:1px solid var(--line)}
+.wrow:first-child{border-top:0;padding-top:0}
+.wrow .d{color:var(--soft);font-size:15px;white-space:nowrap}
+.wrow h3{font-size:18px}
+.wrow .m{color:var(--soft);font-size:15px;margin-top:2px}
+.wrow p.x{margin-top:8px;max-width:62ch}
+.wrow .links-row{margin-top:4px}
+.sl{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font:500 15px Geist,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.sl:hover{border-color:var(--ink)}
+.sl span{color:var(--soft);font-size:13px}
+.sl:focus-visible,.vw button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.vw{position:fixed;inset:0;z-index:50;background:#141416;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.vw-hint{display:none;margin:0;text-align:center;font-size:14px;color:rgba(255,255,255,.6);padding:0 16px}
+.vw.pt .vw-hint{display:none!important}
+.vw-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(3vw,14px)}
+.vw-top b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw button{min-width:44px;min-height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:500 15px Geist,system-ui,sans-serif;cursor:pointer;padding:0 14px}
+.vw button:hover{background:rgba(255,255,255,.1)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:8px max(3vw,14px)}
+.vw.gm .track figure{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+.track img.free{aspect-ratio:auto;background:transparent;max-height:calc(100% - 64px);object-fit:contain}
+.track figcaption{color:rgba(255,255,255,.8);font-size:15px;text-align:center;max-width:70ch;padding:0 8px}
+.vw.gm .vw-hint{display:none!important}
+.track img{max-width:min(1200px,100%);max-height:100%;width:auto;height:auto;border-radius:8px;background:#2a2a2e;aspect-ratio:16/9;object-fit:contain}
+.vw.pt .track figure{place-items:start center;overflow-y:auto}
+.vw.pt .track img{aspect-ratio:auto;max-height:none;width:min(860px,100%)}
+.vw.pt .vw-bot{display:none}
+.links-row .rs{margin-top:0;border:0;padding:0;border-radius:0;min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px;font-size:16px}
+.links-row .rs:hover{text-decoration-color:var(--ink)}
+.vw-act{display:flex;align-items:center;gap:10px;flex:none}
+.vw-act a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.vw-act a:hover{background:rgba(255,255,255,.1)}
+.wbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px}
+.wbtns .sl{margin-top:0}
+.dl{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px}
+.dl:hover{text-decoration-color:var(--ink)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vw-bot{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px}
+.vw-bot span{min-width:70px;text-align:center;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)}
+.other{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:28px}
+.other h2,.sec>h2{font-size:22px;font-weight:600}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mini h3{font-size:17px;margin-bottom:4px}
+.mini p{color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,56px) 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+footer h2{font-size:22px}
+footer p{color:var(--soft);margin-top:6px}
+footer .links-row{margin-top:0}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;font-weight:500}
+.back:hover{color:var(--ink)}
+.cs-top{padding-block:8px 28px}
+.cs-top h1{font-size:clamp(36px,5vw,56px);margin-top:8px}
+.cs-top .one{font-size:clamp(18px,1.8vw,21px);color:var(--soft);max-width:48ch;margin-top:12px}
+.cs-top .tags{color:var(--a);font-weight:500;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.band{position:relative;background:var(--t);border-radius:16px;min-height:clamp(150px,17vw,210px);overflow:hidden}
+.band svg{position:absolute;left:50%;top:50%;height:68%;max-width:60%;transform:translate(-50%,-50%)}
+.video{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;font-weight:500;color:var(--a);text-decoration:none}
+.video i{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
+.video i::after{content:"";border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-left:2px}
+.video.soon{color:var(--soft)}
+a.video:hover span{text-decoration:underline;text-underline-offset:4px}
+.cs-body{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);padding-block:clamp(32px,5vw,56px)}
+.story section+section,.story .call+section,.story section+.call{margin-top:clamp(30px,4vw,44px)}
+.story h2{font-size:22px;margin-bottom:10px}
+.story p{font-size:17px;max-width:64ch}
+.story p+p{margin-top:12px}
+.story ol{margin:4px 0 0;padding-left:1.3em;display:grid;gap:12px;max-width:64ch}
+.story li{font-size:17px;padding-left:4px}
+.story li::marker{color:var(--a);font-weight:600}
+.story li b{font-weight:600}
+.stack{border-top:1px solid var(--line);margin-top:4px}
+.tool{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tool b{display:block;font-weight:600}
+.tool span{display:block;font-size:14px;color:var(--a);font-weight:500}
+.tool p{font-size:16px;color:var(--ink)}
+.call{background:var(--t);border-radius:12px;padding:20px 22px}
+.call h2{margin-bottom:6px}
+.facts{position:sticky;top:20px;align-self:start;border-top:2px solid var(--ink);padding-top:16px}
+.facts dl{margin:0}
+.facts dt{font-size:14px;color:var(--soft)}
+.facts dd{margin:2px 0 16px}
+.facts .links-row{flex-direction:column;gap:0;margin-top:0;border-top:1px solid var(--line);padding-top:6px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-block:28px;text-decoration:none}
+.next small{display:block;color:var(--soft);font-size:14px}
+.next strong{font-size:clamp(22px,2.6vw,28px);font-weight:600;letter-spacing:-.02em}
+.next .arr{font-size:22px;color:var(--soft);transition:transform .2s}
+.next:hover .arr{transform:translateX(5px);color:var(--ink)}
+.ab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,64px);padding-block:12px clamp(36px,5vw,56px)}
+.ab-top h1{font-size:clamp(32px,4vw,44px);font-weight:500;margin-bottom:16px}
+.ab-top p{font-size:17px;max-width:62ch}
+.ab-top p+p{margin-top:12px}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(16px,4vw,48px);border-top:1px solid var(--line);padding-block:clamp(28px,4vw,44px)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+.job+.job{margin-top:26px}
+.job h3{font-size:17px}
+.job .when{color:var(--soft);font-size:15px;white-space:nowrap}
+.job .org{grid-column:1/-1;color:var(--soft)}
+.job p{grid-column:1/-1;margin-top:6px;max-width:62ch}
+.skills{margin:0;color:var(--ink);max-width:62ch}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:860px){.cs-body,.ab-top,.sec,.other,.ws{grid-template-columns:minmax(0,1fr)}.facts{position:static;order:1;display:none}.facts.show{display:block}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:minmax(0,1fr)}.wrow{grid-template-columns:minmax(0,1fr)}.tool{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.cover .nm{max-width:70%}}
+@media(max-width:640px){
+.intro{grid-template-columns:72px minmax(0,1fr);column-gap:14px;row-gap:0;padding-block:14px 26px;align-items:center}
+.intro .photo{width:72px;font-size:22px}
+.intro>div:last-child{display:contents}
+.intro h1{font-size:26px;grid-column:2}
+.intro p{grid-column:1/-1;font-size:16px;margin-top:14px}
+.intro .links-row{grid-column:1/-1;gap:0 20px;margin-top:8px}
+.cover{aspect-ratio:auto;min-height:190px}
+.cover.has:not(.ph){min-height:0;aspect-ratio:5/4}
+.peek{left:7%;right:7%;top:40%}
+.tile.wide .cover.ph{min-height:360px;justify-content:flex-start}
+.cover.ph .nm{max-width:100%;margin-top:4px}
+.cover.ph .nm h3{font-size:28px}
+.phones{left:0;right:0;top:132px;justify-content:center}
+.phones img{width:118px;border-radius:16px}
+.phones img:nth-child(2){margin-top:18px}
+.gal{grid-template-columns:minmax(0,1fr)}
+.phs .gl img{width:clamp(120px,38vw,170px)}
+.tile.wide .cover{min-height:210px}
+.cover svg{width:30%}
+.cs-top{padding-bottom:20px}
+.band{min-height:120px}
+.cs-body{padding-top:24px}
+.facts.show{order:1;border-top:2px solid var(--ink);padding-top:16px;margin-top:8px}
+.ab-top .photo.big{max-width:220px}
+.job{grid-template-columns:minmax(0,1fr)}
+.job .org{order:1}
+.job .when{order:2;font-size:14px}
+.job p{order:3}
+footer .links-row{flex-direction:row;flex-wrap:wrap;gap:0 20px}
+footer .links-row>span{flex-basis:100%}
+.vw-hint{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><nav>
+  <a class="me" href="#">Bar Shalev Merin</a>
+  <div class="links"><a href="#" id="nav-work">Work</a><a href="#about" id="nav-about">About</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+
+<main id="home">
+  <div class="wrap">
+    <header class="intro">
+      <div class="photo" id="photo-s">BS</div>
+      <div>
+        <h1>Hi, I'm Bar. These are the things I've built.</h1>
+        <p>I'm a junior at Bentley and the co-founder of <strong>NetNote</strong>. Most of these started as a problem I ran into myself. I'm looking for Summer 2027 product, program and consulting internships.</p>
+        <div class="links-row" id="cta"></div>
+      </div>
+    </header>
+    <h2 class="sr">Projects</h2>
+    <div class="grid" id="grid"></div>
+    <section class="ws" id="workshops">
+      <div><h2>Workshops I've taught</h2><p>Hands-on sessions I ran at Bentley.</p></div>
+      <div id="wlist"></div>
+    </section>
+    <section class="other">
+      <h2>Other things I've made</h2>
+      <div class="mini" id="mini"></div>
+    </section>
+  </div>
+</main>
+
+<main id="aboutp" hidden>
+  <div class="wrap">
+    <a class="back" href="#">&larr; All projects</a>
+    <header class="ab-top">
+      <div class="photo big" id="photo-b">BS</div>
+      <div>
+        <h1>About me</h1>
+        <p>I'm a junior at Bentley University, double-majoring in Finance and Technology and AI for Innovation, with a minor in Business Administration.</p>
+        <p>I co-founded NetNote, a voice-first networking app that's live on iOS and Android, and I spend most of my free time building things with AI. Most of my projects came from something that annoyed me: forgetting people I met at events, getting transferred again and again on insurance calls, moving into a dorm room I'd never seen.</p>
+        <p>I'm from Redmond, Washington, I'm in the Boston area during school, and I speak English and Hebrew. Right now I'm looking for Summer 2027 product, program and consulting internships.</p>
+        <div class="links-row" id="cta2"></div>
+      </div>
+    </header>
+    <section class="sec"><h2>Experience</h2><div id="jobs"></div></section>
+    <section class="sec"><h2>Leadership</h2><div id="lead"></div></section>
+    <section class="sec"><h2>Education</h2><div>
+      <div class="job"><h3>Bentley University</h3><span class="when">Class of 2028</span><span class="org">B.S., Finance and Technology (FinTech) and AI for Innovation, minor in Business Administration</span><p>Dean's List (4 times), President's Volunteer Award (twice), Google Antigravity Hackathon winner.</p></div>
+    </div></section>
+    <section class="sec"><h2>Skills</h2><p class="skills" id="skills"></p></section>
+    <section class="sec"><h2>Outside of class</h2><p class="skills">Chess Club e-board, pickleball, rock climbing, soccer, skiing and traveling.</p></section>
+  </div>
+</main>
+
+<main id="case" hidden></main>
+
+<div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-label="Slides">
+  <div class="vw-top"><b id="vw-t"></b><div class="vw-act"><a id="vw-dl" href="#" download hidden>Download PDF</a><button type="button" id="vw-x" aria-label="Close slides">Close</button></div></div>
+  <div class="track" id="vw-track"></div>
+  <p class="vw-hint">Swipe for the next slide, or turn your phone sideways for bigger slides.</p>
+  <div class="vw-bot"><button type="button" id="vw-p" aria-label="Previous slide">&larr;</button><span id="vw-c">1 / 1</span><button type="button" id="vw-n" aria-label="Next slide">&rarr;</button></div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><h2>Get in touch</h2><p>The fastest way to reach me is email or LinkedIn.</p></div>
+    <div class="links-row" id="foot"></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ================= EDIT HERE =================
+   ME.photo: image URL or data: URI.  ME.resume: link to your resume PDF.
+   Each project's loom: paste the Loom share link. Empty fields stay hidden. */
+/* HOSTED is true on your own domain (top-level page), false inside the claude.ai preview. */
+let HOSTED = false; try { HOSTED = window.self === window.top; } catch(e) {}
+const ME = { photo:"me-face.jpg", photoBig:"me.jpg", resumePdf:"resume/Bar_Shalev_Merin_Resume.pdf", resume:"", email:"bshalevmerin@falcon.bentley.edu", linkedin:"https://www.linkedin.com/in/barmerin", github:"https://github.com/BarTheGreat" };
+
+const P = [
+ {id:"netnote",
+  shots:[{src:"shots/netnote/record.jpg",cap:"Recording a voice note right after meeting someone.",ph:1},{src:"shots/netnote/join.jpg",cap:"Conference Mode: attendees scan to join the event, here the Google Antigravity Hackathon.",ph:1},{src:"shots/netnote/site.jpg",cap:"netnoteapp.com, with download links for iOS and Android."}], name:"NetNote", kind:"Voice-first networking app", t:"#fde6ee", a:"#c2255c", wide:true, yr:"2026", status:"Live", loom:"",
+  one:"Record a quick voice note after you meet someone, and NetNote turns it into a contact you can search and follow up with.",
+  tags:["Live on iOS and Android","Bentley E-Hub incubator"],
+  why:["You meet a lot of people at events, and a week later most of them blur together. Business cards get lost, and typing notes into your phone in the middle of an event is awkward, so the follow-up never happens."],
+  what:["A mobile app where you record a short voice note right after a conversation. AI turns it into a contact with who they are, what you talked about and what to follow up on.","For events, there's Conference Mode. Attendees join with a code or QR and can search everyone there. Organizers set up the event with their logo and their own join questions, and get a dashboard and a connection report afterward."],
+  steps:[["Meet someone.","Have the conversation normally, with your phone in your pocket."],["Record a voice note.","Afterward, say who you met and what you talked about, or type it."],["Get a contact.","AI writes the contact card with notes on what to follow up on."],["Follow up.","NetNote reminds you and drafts the email or LinkedIn message for you."]],
+  call:"You record after the conversation, never during it. Pulling out your phone while someone is talking to you kills the moment, so NetNote stays out of the way until you're done.",
+  now:["NetNote ran as the main networking tool at a 350-person conference. It's in the Bentley E-Hub incubator and has received funding from Bentley."],
+  stack:[["TypeScript and Vite","Front end","One codebase for the web, iOS and Android apps."],["Capacitor","Mobile","Wraps the web app as native iOS and Android apps, with the microphone and notifications."],["Deepgram","Speech-to-text API","Turns the voice note into text."],["Gemini","AI model API","Turns the transcript into a contact card and drafts follow-up emails and LinkedIn messages."],["Supabase","Database and logins","Stores accounts, contacts and events, and syncs them across devices, with offline support."],["Vercel","Hosting and serverless","Hosts the web app and the server functions that call Deepgram and Gemini."],["MCP server","AI connector","Lets you connect NetNote to Claude or ChatGPT and ask about your contacts, read-only."],["RevenueCat","Subscriptions","Handles Pro subscriptions on iOS and Android, synced to Supabase by webhook."],["PostHog","Analytics","Shows which features people use."]],
+  facts:[["Role","Co-founder and CEO. I write the AI prompts and workflows, do much of the coding and run go-to-market"],["Team","Built with my brother, Aur Shalev Merin"],["Platforms","iOS, Android and web"],["Testing","About 4,900 automated tests"],["When","January 2026 to now"]],
+  links:[["netnoteapp.com","https://www.netnoteapp.com"],["Download the app","https://www.netnoteapp.com/download-app"]]},
+ {id:"handled",
+  shots:[], name:"Handled", kind:"AI call assistant for healthcare", t:"#e1f4ea", a:"#1e7a50", yr:"2026", status:"Prototype", loom:"",
+  one:"One tap calls your doctor or insurer with an AI on the line. It gets you through the phone menu and gives your details when you say so.",
+  tags:["Working prototype","Phone app"],
+  why:["Calling an insurance company or a provider often means long holds, phone menus, transfers and explaining the same thing again to every new person. I kept running into this on my own calls."],
+  what:["A phone app for healthcare calls. You tap Call, and it connects you to the provider with an AI on the line that listens along and helps you through it. Afterward you get a recap with the reference number and a suggested follow-up date.","It also keeps a page for each provider with past calls, reference numbers and appointments, and it can find a provider by name, from Google or the government's provider registry."],
+  steps:[["Tap Call.","Your phone rings, then the app dials the provider and adds your AI to the call."],["Get through the menu.","The choices the AI hears, like \"for claims, press 2\", become buttons you tap."],["Answer with a tap.","When the rep asks for your date of birth or member ID, the app shows what the AI will say. Tap Say, or Spell to have it spelled out."],["Keep the thread.","Get a recap with the reference number and a follow-up date, and have it ready on the next call."]],
+  stack:[["Vapi","Voice AI platform","Runs the AI on the call: it listens, picks up what the rep is asking and speaks your details."],["Twilio","Calling API","Rings your phone, dials the provider and joins the two calls with the AI."],["Node.js","Server","Takes webhooks from Vapi and Twilio, works out what's being asked and keeps the app updated live."],["Google Places API","Search API","Finds a provider by name and fills in their phone and address."],["NPI Registry API","Government data","A free list of US healthcare providers, used when Google finds nothing."],["Installable web app","Front end","Runs from the iPhone home screen, and keeps your details on the phone, not the server."],["Render","Hosting","Runs the server."]],
+  now:["A working prototype. Next on the plan: handling calls for someone else, like a parent, scanning an insurance card, and opening it up to other people."],
+  call:"The AI never speaks on its own. It shows what it would say and only says it when you tap, and it never says your Social Security number, passwords or PINs. It's your health information, so you stay in control of every word.",
+  facts:[["Role","Built it myself"],["When","October 2026"]],
+  links:[]},
+ {id:"alma",
+  shots:[{src:"shots/alma/studio.jpg",cap:"After \"I like Star Wars\": the stylist placed 8 real products in the 3D room and kept it $412 under budget."},{src:"shots/alma/night.jpg",cap:"Night mode: every glow comes from something in the room."},{src:"shots/alma/walk.jpg",cap:"Walk In: look around the room in first person."},{src:"shots/alma/setup.jpg",cap:"Step 1: pick your school, hall and room. Bentley's housing rules are checked for you."}], name:"AlmaStyle", kind:"AI dorm room stylist", t:"#fff3c9", a:"#8a6400", yr:"2026", status:"Hackathon winner", loom:"",
+  one:"Design your actual dorm room in 3D before move-in, with an AI stylist that works within your budget.",
+  tags:["Won the Google Antigravity Hackathon","Built in one day"],
+  why:["Most students move into a room they've never seen. They guess at what will fit and what they'll need, and end up buying things that don't work.","The hackathon challenge was to solve a real problem students have, and this is one almost everyone runs into."],
+  what:["A working prototype, built in one day by a team of four with AI coding agents.","You can walk through the room in first person, switch it to night to see the lights glow, or ask the stylist to get everything under $200.","It also plans with roommates: everyone votes on styles to find a shared look, marks what they already own so nobody buys a second microwave, and splits a shared budget. Every product is checked against Bentley's housing rules, like the 700-watt microwave limit."],
+  steps:[["Pick your room.","Choose your school, hall and room number."],["See it in 3D.","A to-scale model loads, with the furniture the school provides."],["Tell the stylist what you like.","Type \"I like Star Wars\" and the whole room is redesigned live, within your budget."],["Buy the list.","Every item goes on a shopping list of real products."]],
+  now:["We won the Google Antigravity Hackathon at Bentley in October 2026. Before the hackathon, I ran the intro workshop on Antigravity for anyone who hadn't used it yet.","Next, the team was exploring room scanning with the iPhone's LiDAR sensor, so your own things could show up in the model."],
+  stack:[["React and Vite","Front end","The step-by-step planner, from picking your room to the design studio."],["Three.js","3D graphics","A to-scale 3D model of the room you can rotate, click into and rearrange, plus a 2D floor plan."],["Design agent","Stylist logic","Reads what you type, like \"I like Star Wars\" or \"make it cozy\", picks a style, layout and products, and applies them step by step in the 3D room."],["Product catalog","Data","Real Amazon products with prices and links, each checked against Bentley's housing rules."],["Tailwind CSS","Styling","The look of the app."]],
+  facts:[["My role","Led the build, directing the AI coding agents"],["Team","Michael Fabiano Jr., Michael Shehata, Thomas Solarino and me"],["When","October 2026"]],
+  links:[]},
+ {id:"albumint",
+  shots:[{src:"shots/albumint/photographer.jpg",cap:"Photographer view: a labeled album ready to license, with every on-chain transaction on the right."},{src:"shots/albumint/labeler.jpg",cap:"Labeler view: accepted labels earn back the stake plus a share of each sale."},{src:"shots/albumint/buyer.jpg",cap:"AI buyer view: a 12-month license unlocks the dataset."},{src:"shots/albumint/wallets.jpg",cap:"Wallets: who earned what, and proof the contract holds everything it owes."}], name:"Albumint", kind:"Photo licensing for AI", t:"#e3f1fa", a:"#1d6a92", yr:"2026", status:"Prototype", loom:"",
+  one:"A marketplace where anyone can license photo albums to AI companies, and the people who label them get paid too.",
+  tags:["Working prototype","Course project"],
+  why:["AI companies need large sets of labeled photos, and the people who took those photos usually get nothing when their work trains a model."],
+  what:["A business plan, a Solidity smart contract, and a browser app that runs the real contract so you can click through a full sale."],
+  steps:[["List an album.","The photographer uploads it and sets a price."],["Label it.","Three labelers stake on each photo and vote, and a 2-of-3 majority sets the tag."],["License it.","An AI company buys a 12-month, non-transferable license NFT."],["Split the payment.","70% goes to the photographer, 20% to the labelers and 10% to the protocol, paid in USDC on a layer-2."]],
+  now:["My final venture project for Blockchain Applications and DeFi at Bentley."],
+  stack:[["Solidity","Smart contract","Holds the marketplace logic: listings, labeling votes, licenses and the payment split, with 15 passing tests."],["EIP-5192","Token standard","Makes the license NFT non-transferable, so a company can't resell it."],["Commit-reveal voting","Design pattern","Labelers lock in their vote before seeing anyone else's, so they can't copy each other."],["USDC on a layer-2","Payments","Pays everyone in a stablecoin, with low fees."],["tevm","Developer tool","Runs the real contract inside the browser, so the prototype works without deploying it."]],
+  facts:[["Role","Built it myself"],["Course","FT 324, Bentley"],["When","November 2026"]],
+  links:[["Code on GitHub","https://github.com/BarTheGreat/albumint"]]},
+ {id:"meal",
+  shots:[{src:"shots/meal/feed.jpg",cap:"The swipe feed, sorted by soonest, with a no-selling pledge at the top."},{src:"shots/meal/offer.jpg",cap:"Offering a free swipe: dining hall, how many and when."}], name:"Bentley Meal Swap", kind:"Meal swipe sharing", t:"#ffeadb", a:"#a24816", yr:"2026", status:"Demo", loom:"",
+  one:"A simple way to give your extra meal swipes to students who need a meal.",
+  tags:["Demo","Built for a workshop"],
+  why:["Some students end the week with swipes they won't use, while others run short, and there's no easy way to connect them."],
+  what:["A one-page web app I built with Google Antigravity as the main example in a 45-minute workshop I taught before the Antigravity hackathon."],
+  steps:[["Post a swipe.","Add the dining location, time window and how many you have."],["Browse the feed.","Open swipes are sorted by soonest."],["Claim one.","Tap Claim, and the post shows as taken."]],
+  call:"Sharing, not selling. Selling meal swipes can break dining plan rules, so the app is built around giving extras away.",
+  now:["It showed the room how AI agents can plan, build and test a working app while you make the decisions."],
+  stack:[["Google Antigravity","AI agent workspace","Agents asked me design questions, then planned and built the app."],["Antigravity browser agent","AI testing","Clicked through the app like a student, found three bugs and fixed them."],["HTML, CSS, JavaScript","Front end","The whole app is one page, no framework."],["localStorage","Storage","Saves posts in the browser, so the demo needs no server."]],
+  facts:[["Built for","My Antigravity 101 workshop"],["When","October 2026"]],
+  links:[]}
+];
+/* deck: folder name under slides/img, n: number of slides. Empty deck hides the button. */
+const WORKSHOPS = [
+ {d:"Nov 2026", t:"AI for Entrepreneurship", m:"Sandbox After Dark, Tuesday nights in November, co-taught with Tommy Solarino",
+  x:"Took students from a startup idea to a live product with AI as a co-founder: using AI to poke holes in the idea, connecting it to real tools like Stripe and Twilio, and picking the right tools for each kind of business.", pdf:"slides/pdf/AI_for_Entrepreneurship.pdf", deck:"ai-for-entrepreneurship", n:22},
+ {d:"Oct 2026", t:"Antigravity 101: You're the manager now", m:"45 minutes, before the Antigravity hackathon",
+  x:"Got first-time users ready for the hackathon by teaching them to manage a team of AI agents. I walked through building a Bentley meal swap app this way, including an agent testing it in the browser and fixing its own bugs.", pdf:"slides/pdf/Antigravity_101.pdf", deck:"antigravity-101", n:27},
+ {d:"Mar 2026", t:"Automate your life with IFTTT", m:"Sandbox After Dark, four Tuesday nights in spring, co-taught with Paxton Calareso",
+  x:"Taught what automation is, then had everyone build their own IFTTT automation and leave with it running. I also built a chat assistant students could ask for help during the session.", pdf:"slides/pdf/IFTTT_Automation.pdf", deck:"ifttt-automation", n:13},
+ {d:"Feb 2026", t:"Vibe coding workshop", m:"4 hours, Bentley students, alumni and guests",
+  x:"From never having written code to building with AI: an intro to vibe coding, a walkthrough of Google Antigravity, prompting basics, a guided build together, then 90 minutes building their own projects, ending with show and tell.", pdf:"slides/pdf/Vibe_Coding_Workshop.pdf", deck:"vibe-coding", n:41}
+];
+const MINI = [
+ ["Skincare routine builder","A clickable Figma prototype helping first-time CeraVe users start a routine. UX design class."],
+ ["Café concept site","A redesigned website I pitched in person to a Waltham coffee shop."]
+];
+const JOBS = [
+ ["Co-founder and CEO","NetNote","Jan 2026 to present","Launched a voice-first AI networking app on iOS and Android and wrote its AI prompts and workflows. Ran it as the main networking tool at a 350-person conference, and pitched our way into Bentley's E-Hub Incubator with funding."],
+ ["Tutor","Bentley University CIS Sandbox","Sep 2025 to present","Design and teach a workshop every semester on applied AI, vibe coding and automation. Built an Excel mini course for incoming Finance students with the CS and Finance department chairs."],
+ ["Intern, Digital Customer Strategy","Deloitte Digital, Tel Aviv","Jun to Aug 2026","Framed GenAI use cases and the business case for a major Israeli retailer's data platform. Wrote five Hebrew sessions of a GenAI playbook used to train teams at a top Israeli bank, and built AI onboarding for new consultants that's now used across Deloitte Digital Israel."],
+ ["Extern","Deloitte, Boston","Jan to May 2026","Owned the delivery robotics use cases in a team white paper on service robots in healthcare, built its cost and ROI section, and presented the findings to Deloitte professionals."]
+];
+const LEAD = [
+ ["President","TAMID Group at Bentley","May 2025 to present","Restructured the chapter's board, set budget standards across consulting and fund projects, and guided student teams through consulting projects for Israeli startups."],
+ ["Event Coordinator, Israel Leadership Network","Hillel at Bentley and Hillel International","Jan 2025 to May 2026","Ran cultural and community events, and was selected as Bentley's representative to Hillel International's Israel Leadership Network."]
+];
+const SKILLS = "Python, HTML, JavaScript, Excel, PowerPoint, vibe coding, AI tools and prompt design, voice AI agents (Vapi), Solidity, Figma, web design (Wix). English (fluent) and Hebrew (native).";
+
+/* one simple line drawing per project, in its accent colour */
+const MARK = {
+ netnote: a => `<svg viewBox="0 0 200 160" fill="none" stroke="${a}" stroke-width="9" stroke-linecap="round" aria-hidden="true">${[30,70,110,60,130,90,45,100,35].map((h,i)=>`<path d="M${20+i*20} ${80-h/2}v${h}"/>`).join("")}</svg>`,
+ handled: a => `<svg viewBox="0 0 200 160" fill="none" stroke="${a}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 36c-8 0-16 8-14 18 6 32 30 56 62 62 10 2 18-6 18-14v-12l-22-8-10 10c-14-6-24-16-30-30l10-10-8-22z"/><path d="M128 40a36 36 0 0 1 32 32M126 16a60 60 0 0 1 58 58"/></svg>`,
+ alma: a => `<svg viewBox="0 0 200 160" fill="none" stroke="${a}" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><path d="M100 20 170 52v60l-70 32-70-32V52z"/><path d="M30 52l70 32 70-32M100 84v60"/><path d="M52 92l30 14v20l-30-14z" fill="${a}" fill-opacity=".25"/><path d="M122 104l26-12v16l-26 12z" fill="${a}" fill-opacity=".25"/></svg>`,
+ albumint: a => `<svg viewBox="0 0 200 160" fill="none" stroke="${a}" stroke-width="6" aria-hidden="true">${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${34+c*46}" y="${8+r*48}" width="38" height="40" rx="7" ${(r*3+c)%4===0?`fill="${a}" fill-opacity=".25"`:""}/>`).join("")).join("")}</svg>`,
+ meal: a => `<svg viewBox="0 0 200 160" fill="none" stroke="${a}" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="80" r="56"/><circle cx="100" cy="80" r="34"/><path d="M22 30v34a10 10 0 0 0 10 10v56M32 30v30M42 30v34a10 10 0 0 1-10 10"/><path d="M178 130V30c-12 8-16 26-16 44h16"/></svg>`
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext = (l,u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`;
+const contact = () => `<button class="sl rs" type="button" data-deck="resume" data-n="1" data-t="Resume" data-portrait="1" data-pdf="${esc(ME.resumePdf)}">Resume</button>` + ext("LinkedIn",ME.linkedin) + ext("GitHub",ME.github);
+
+const peek = p => {
+  const s = p.shots||[];
+  if (!s.length) return MARK[p.id](p.a);
+  if (s[0].ph) return `<div class="phones">${s.filter(x=>x.ph).slice(0,2).map(x=>`<img src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>`;
+  return `<div class="peek"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(s[0].src)}" alt="" loading="lazy"></div>`;
+};
+const cover = p => `<div class="cover${(p.shots||[]).length?" has":""}${(p.shots||[])[0]?.ph?" ph":""}" style="--t:${p.t};--a:${p.a}"><span class="yr">${esc(p.status)}, ${esc(p.yr)}</span><div class="nm"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>${peek(p)}</div>`;
+document.getElementById("grid").innerHTML = P.map(p=>`<a class="tile${p.wide?" wide":""}" href="#${p.id}">${cover(p)}<div class="cap"><p>${esc(p.one)}</p><span class="go">Read more &rarr;</span></div></a>`).join("");
+document.getElementById("wlist").innerHTML = WORKSHOPS.map(w=>`<div class="wrow"><span class="d">${esc(w.d)}</span><div><h3>${esc(w.t)}</h3><p class="m">${esc(w.m)}</p><p class="x">${esc(w.x)}</p>${w.deck?`<div class="wbtns"><button class="sl" type="button" data-deck="${esc(w.deck)}" data-n="${w.n}" data-t="${esc(w.t)}" data-pdf="${esc(w.pdf||"")}" aria-label="View the slides for ${esc(w.t)}, ${w.n} slides">View the slides <span aria-hidden="true">${w.n}</span></button>${HOSTED&&w.pdf?`<a class="dl" href="${esc(w.pdf)}" download>Download PDF</a>`:""}</div>`:""}</div></div>`).join("");
+document.getElementById("mini").innerHTML = MINI.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+document.getElementById("cta").innerHTML = contact() + `<a href="#about">About me</a>`;
+document.getElementById("cta2").innerHTML = contact();
+document.getElementById("foot").innerHTML = `<span style="display:inline-flex;align-items:center;min-height:44px">${esc(ME.email)}</span>` + contact();
+const jobHTML = ([r,o,w,d])=>`<div class="job"><h3>${esc(r)}</h3><span class="when">${esc(w)}</span><span class="org">${esc(o)}</span><p>${esc(d)}</p></div>`;
+document.getElementById("jobs").innerHTML = JOBS.map(jobHTML).join("");
+document.getElementById("lead").innerHTML = LEAD.map(jobHTML).join("");
+document.getElementById("skills").textContent = SKILLS;
+for (const [id,src] of [["photo-s",ME.photo],["photo-b",ME.photoBig||ME.photo]]) { if (!src) continue; const el=document.getElementById(id); el.textContent=""; const im=document.createElement("img"); im.src=src; im.alt="Bar Shalev Merin"; el.appendChild(im); }
+
+const vw = document.getElementById("vw"), tr = document.getElementById("vw-track"), vc = document.getElementById("vw-c");
+let vn = 0, lastBtn = null;
+const vcur = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+const vgo = i => { const f = tr.children[Math.max(0, Math.min(vn-1, i))]; if (f) f.scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"}); };
+function vopen(b){
+  lastBtn = b; vn = +b.dataset.n; const d = b.dataset.deck;
+  document.getElementById("vw-t").textContent = b.dataset.t;
+  vw.classList.toggle("pt", !!b.dataset.portrait);
+  const dl = document.getElementById("vw-dl"); dl.hidden = !(HOSTED && b.dataset.pdf); if (!dl.hidden) dl.setAttribute("href", b.dataset.pdf);
+  tr.innerHTML = Array.from({length:vn},(_,i)=>`<figure><img src="slides/img/${esc(d)}/s-${String(i+1).padStart(2,"0")}.jpg" alt="Slide ${i+1}" ${i>1?'loading="lazy"':""}></figure>`).join("");
+  vw.hidden = false; document.body.style.overflow = "hidden"; tr.scrollLeft = 0; vc.textContent = `1 / ${vn}`;
+  document.getElementById("vw-x").focus();
+}
+function vclose(){ vw.hidden = true; tr.innerHTML = ""; document.body.style.overflow = ""; if (lastBtn) lastBtn.focus(); }
+function gopen(b){
+  const p = P.find(x=>x.id===b.dataset.p); if (!p) return;
+  lastBtn = b; vn = p.shots.length;
+  document.getElementById("vw-t").textContent = p.name + " screens";
+  vw.classList.remove("pt"); vw.classList.add("gm");
+  document.getElementById("vw-dl").hidden = true;
+  tr.innerHTML = p.shots.map(x=>`<figure><img class="free" src="${esc(x.src)}" alt="${esc(x.cap)}"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("");
+  vw.hidden = false; document.body.style.overflow = "hidden";
+  const i = +b.dataset.i||0; tr.scrollLeft = 0; requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; vc.textContent = `${i+1} / ${vn}`; });
+  document.getElementById("vw-x").focus();
+}
+document.addEventListener("click", e => { const g = e.target.closest(".gl"); if (g) { gopen(g); return; } const b = e.target.closest(".sl"); if (b) { vw.classList.remove("gm"); vopen(b); } });
+document.getElementById("vw-x").addEventListener("click", vclose);
+document.getElementById("vw-p").addEventListener("click", () => vgo(vcur()-1));
+document.getElementById("vw-n").addEventListener("click", () => vgo(vcur()+1));
+tr.addEventListener("scroll", () => { vc.textContent = `${vcur()+1} / ${vn}`; }, {passive:true});
+document.addEventListener("keydown", e => {
+  if (vw.hidden) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); vgo(vcur()+1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); vgo(vcur()-1); }
+  else if (e.key === "Escape") { e.stopImmediatePropagation(); vclose(); }
+  else if (e.key === "Tab") { const f=[...vw.querySelectorAll("button")].filter(x=>x.offsetParent); const i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); }
+}, true);
+
+const paras = a => (a||[]).map(t=>`<p>${esc(t)}</p>`).join("");
+const sec = (h,a) => a && a.length ? `<section><h2>${h}</h2>${paras(a)}</section>` : "";
+function heroHTML(p){
+  const s = p.shots||[];
+  if (!s.length) return `<div class="band">${MARK[p.id](p.a)}</div>`;
+  if (s[0].ph) return `<div class="band shotband phs">${s.filter(x=>x.ph).map((x,i)=>`<button class="gl" type="button" data-p="${p.id}" data-i="${s.indexOf(x)}" aria-label="Open screenshot: ${esc(x.cap)}"><img src="${esc(x.src)}" alt="${esc(x.cap)}"></button>`).join("")}</div>`;
+  return `<div class="band shotband"><button class="gl frame" type="button" data-p="${p.id}" data-i="0" aria-label="Open screenshot: ${esc(s[0].cap)}"><span class="bar"><i></i><i></i><i></i></span><img src="${esc(s[0].src)}" alt="${esc(s[0].cap)}"></button></div>`;
+}
+function galleryHTML(p){
+  const s = p.shots||[];
+  if (s.length < 2) return "";
+  return `<section><h2>Screens</h2><div class="gal">${s.map((x,i)=>`<figure><button class="gl${x.ph?" tall":""}" type="button" data-p="${p.id}" data-i="${i}" aria-label="Open screenshot: ${esc(x.cap)}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></button><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div></section>`;
+}
+function caseHTML(p){
+  const nx = P[(P.indexOf(p)+1)%P.length];
+  const vid = p.loom ? `<a class="video" href="${esc(p.loom)}" target="_blank" rel="noopener"><i></i><span>Watch the walkthrough</span></a>` : "";
+  return `<div class="wrap" style="--t:${p.t};--a:${p.a}">
+   <a class="back" href="#">&larr; All projects</a>
+   <header class="cs-top"><h1>${esc(p.name)}</h1><p class="one">${esc(p.one)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></header>
+   ${p.loom&&HOSTED?`<div class="vid"><iframe src="${esc(p.loom.replace("/share/","/embed/"))}" title="${esc(p.name)} walkthrough" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>`:`${heroHTML(p)}${vid}`}
+   <div class="cs-body">
+    <div class="story">
+     ${sec("Why I built it",p.why)}
+     ${sec("What it is",p.what)}
+     ${galleryHTML(p)}
+     ${p.steps?`<section><h2>How it works</h2><ol>${p.steps.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("")}</ol></section>`:""}
+     ${p.stack&&p.stack.length?`<section><h2>How it's built</h2><div class="stack">${p.stack.map(([t,k,d])=>`<div class="tool"><div><b>${esc(t)}</b><span>${esc(k)}</span></div><p>${esc(d)}</p></div>`).join("")}</div></section>`:""}
+     ${p.call?`<div class="call"><h2>A call I made</h2><p>${esc(p.call)}</p></div>`:""}
+     ${sec("Where it stands",p.now)}
+    </div>
+    <aside class="facts show"><dl>${p.facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+     ${p.links.length?`<div class="links-row">${p.links.map(([l,u])=>ext(l,u)).join("")}</div>`:""}</aside>
+   </div>
+   <a class="next" href="#${nx.id}"><span><small>Next project</small><strong>${esc(nx.name)}</strong></span><span class="arr">&rarr;</span></a>
+  </div>`;
+}
+
+const home = document.getElementById("home"), cs = document.getElementById("case"), ab = document.getElementById("aboutp");
+const nw = document.getElementById("nav-work"), na = document.getElementById("nav-about");
+let lastY = 0, view = "home";
+function route(){
+  const id = location.hash.slice(1), p = P.find(x=>x.id===id);
+  if (id === "contact") { document.getElementById("contact").scrollIntoView(); return; }
+  if (view === "home") lastY = window.scrollY;
+  const prev = view;
+  home.hidden = cs.hidden = ab.hidden = true;
+  if (p) { cs.innerHTML = caseHTML(p); cs.hidden = false; view = "case"; document.title = p.name + " | Bar Shalev Merin"; window.scrollTo(0,0); }
+  else if (id === "about") { ab.hidden = false; view = "about"; document.title = "About | Bar Shalev Merin"; window.scrollTo(0,0); }
+  else { home.hidden = false; view = "home"; document.title = "Bar Shalev Merin"; window.scrollTo(0, prev==="home"?0:lastY); }
+  nw.classList.toggle("on", view!=="about"); na.classList.toggle("on", view==="about");
+}
+window.addEventListener("hashchange", route);
+const topBar=document.querySelector(".top"); const onScroll=()=>topBar.classList.toggle("sc", window.scrollY>4); window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+document.addEventListener("keydown", e => { if (e.key === "Escape" && view !== "home") location.hash = ""; });
+route();
+}
+</script>
+</body>
+</html>
