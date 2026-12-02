@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bar Shalev Merin</title>
+<title>Bar Shalev Merin | Builder, Founder, Student</title>
 <meta name="description" content="Bar Shalev Merin, junior at Bentley University and co-founder and CEO of NetNote. AI products, working prototypes and the workshops I teach.">
 <link rel="canonical" href="https://barmerin.com/">
 <meta property="og:type" content="website">
@@ -623,7 +623,7 @@ function route(){
   if (p) { cs.innerHTML = caseHTML(p); cs.hidden = false; view = "case"; document.title = p.name + " | Bar Shalev Merin"; window.scrollTo(0,0); }
   else if (id === "contact") { ct.hidden = false; view = "contact"; document.title = "Contact | Bar Shalev Merin"; window.scrollTo(0,0); }
   else if (id === "about") { ab.hidden = false; view = "about"; document.title = "About | Bar Shalev Merin"; window.scrollTo(0,0); }
-  else { home.hidden = false; view = "home"; document.title = "Bar Shalev Merin"; window.scrollTo(0, prev==="home"?0:lastY); }
+  else { home.hidden = false; view = "home"; document.title = "Bar Shalev Merin | Builder, Founder, Student"; window.scrollTo(0, prev==="home"?0:lastY); }
   nw.classList.toggle("on", view==="home"||view==="case"); na.classList.toggle("on", view==="about"); nc.classList.toggle("on", view==="contact");
 }
 window.addEventListener("hashchange", route);
