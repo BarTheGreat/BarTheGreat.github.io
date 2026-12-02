@@ -516,8 +516,8 @@ document.getElementById("foot").innerHTML = `<span style="display:inline-flex;al
 const ARR = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ROWS = [
  ["Email", ME.email, `mailto:${ME.email}`, ME.email],
- ["LinkedIn", "in/barmerin", ME.linkedin, ""],
  ["NetNote", "bar@netnoteapp.com", "mailto:bar@netnoteapp.com", "bar@netnoteapp.com"],
+ ["LinkedIn", "in/barmerin", ME.linkedin, ""],
  ["GitHub", "BarTheGreat", ME.github, ""],
 ];
 document.getElementById("ctrows").innerHTML = ROWS.map(([k,v,u,cp])=>`<li><a class="ct-row" href="${esc(u)}"${u.startsWith("http")?' target="_blank" rel="noopener"':""}><span class="ct-k">${esc(k)}</span><span class="ct-v">${esc(v).replace("@","<wbr>@")}</span><span class="ct-a">${ARR}</span></a>${cp?`<button class="cp" type="button" data-copy="${esc(cp)}">Copy</button>`:`<span class="cp-sp"></span>`}</li>`).join("")
