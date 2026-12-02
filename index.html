@@ -182,8 +182,8 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6p
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .mini h3{font-size:17px;margin-bottom:4px}
 .mini p{color:var(--soft);font-size:15px}
-footer{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,56px) 40px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+footer{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,52px)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
 footer h2{font-size:22px}
 footer p{color:var(--soft);margin-top:6px}
 footer .links-row{margin-top:0}
@@ -226,27 +226,29 @@ a.video:hover span{text-decoration:underline;text-underline-offset:4px}
 .next strong{font-size:clamp(22px,2.6vw,28px);font-weight:600;letter-spacing:-.02em}
 .next .arr{font-size:22px;color:var(--soft);transition:transform .2s}
 .next:hover .arr{transform:translateX(5px);color:var(--ink)}
-.ct-top{padding-block:clamp(28px,5vw,56px) clamp(24px,4vw,40px);max-width:720px}
-.ct-top h1{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-bottom:18px}
-.ct-top p{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:60ch}
-.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ct-card{border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(32px,6vw,80px);padding-block:clamp(40px,8vw,104px);align-items:start}
+.ct-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#1e7a50;background:#e6f5ed;border-radius:999px;padding:6px 12px}
+.ct-pill i{width:7px;height:7px;border-radius:50%;background:#22a366;box-shadow:0 0 0 3px rgba(34,163,102,.18)}
+.ct h1{font-size:clamp(44px,6.4vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1;margin:22px 0 20px}
+.ct-l>p{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:40ch}
+.ct-l .ct-where{font-size:15px;margin-top:26px;line-height:1.6}
+.ct-rows{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.ct-rows li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.ct-row{flex:1;display:grid;grid-template-columns:5em minmax(0,1fr) auto;align-items:center;gap:12px;padding:22px 2px;text-decoration:none;color:var(--ink);background:none;border:0;font:inherit;text-align:left;cursor:pointer;min-width:0;margin:0;border-radius:0;min-height:0}
 .ct-k{font-size:14px;color:var(--soft)}
-.ct-v{font-size:clamp(17px,1.7vw,20px);font-weight:600;overflow-wrap:anywhere}
-.ct-card p{color:var(--soft);font-size:15px;margin:2px 0 14px}
-.ct-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.ct-b .sl{margin-top:0;min-height:42px}
-.ct-btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer}
-.ct-btn:hover{border-color:var(--ink)}
-.ct-btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ct-btn.pri:hover{opacity:.88}
-.ct-sec{border-top:1px solid var(--line);margin-top:clamp(36px,5vw,56px);padding-top:clamp(28px,4vw,40px)}
-.ct-sec h2{font-size:22px;margin-bottom:18px}
-.ct-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
-.ct-list h3{font-size:16px;margin-bottom:4px}
-.ct-list p{color:var(--soft)}
-.ct-where{color:var(--soft);border-top:1px solid var(--line);margin-top:clamp(32px,4vw,48px);padding-block:22px clamp(32px,5vw,56px)}
-@media(max-width:640px){.ct-grid,.ct-list{grid-template-columns:minmax(0,1fr)}}
+.ct-v{font-size:clamp(17px,1.5vw,19px);font-weight:500;overflow-wrap:normal;letter-spacing:-.01em}
+.ct-rows .ct-row.sl{font:inherit;color:var(--ink);gap:12px;padding:22px 2px;margin:0;border:0;border-radius:0;background:none;min-height:0}
+.ct-rows .ct-row.sl .ct-v{font-size:clamp(17px,1.5vw,19px);color:var(--ink)}
+.ct-rows .ct-row.sl .ct-k{font-size:14px;color:var(--soft)}
+.ct-rows .cp,.cp-sp{flex:0 0 58px;text-align:center}
+.ct-a{width:20px;height:20px;color:var(--soft);transition:transform .25s ease,color .25s}
+.ct-a svg{display:block;width:100%;height:100%}
+.ct-row:hover .ct-a{transform:translate(3px,-3px);color:var(--ink)}
+.ct-row:hover .ct-v{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:var(--line)}
+.ct-rows .cp{font:inherit;font-size:13px;font-weight:500;color:var(--soft);background:#f4f4f2;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.ct-rows .cp:hover{color:var(--ink)}
+@media(min-width:861px){.ct-v{white-space:nowrap}}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:32px 48px}.ct-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.ct-k{grid-column:1}.ct-v{grid-column:1;grid-row:2}.ct-a{grid-column:2;grid-row:1/3}}
 .ab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,64px);padding-block:12px clamp(36px,5vw,56px)}
 .ab-top h1{font-size:clamp(32px,4vw,44px);font-weight:500;margin-bottom:16px}
 .ab-top p{font-size:17px;max-width:62ch}
@@ -358,22 +360,14 @@ footer .links-row>span{flex-basis:100%}
 </main>
 
 <main id="contactp" hidden>
-  <div class="wrap">
-    <header class="ct-top">
+  <div class="wrap ct">
+    <div class="ct-l">
+      <span class="ct-pill"><i></i>Open to Summer 2027 internships</span>
       <h1>Let's talk.</h1>
-      <p>I'm looking for Summer 2027 product, program and consulting internships, and I'm always happy to talk about NetNote, AI or something you're building. Email is the fastest way to reach me.</p>
-    </header>
-    <div class="ct-grid" id="ctgrid"></div>
-    <section class="ct-sec">
-      <h2>Good reasons to reach out</h2>
-      <div class="ct-list">
-        <div><h3>Internships</h3><p>Summer 2027 roles in product, program management or consulting. My resume is one click away.</p></div>
-        <div><h3>NetNote at your event</h3><p>Running a conference, club night or mixer? NetNote can be the networking tool for it.</p></div>
-        <div><h3>Workshops</h3><p>I teach hands-on sessions on AI, vibe coding and automation for clubs and classes.</p></div>
-        <div><h3>Building something</h3><p>If you're working on something with AI, I'd like to hear about it.</p></div>
-      </div>
-    </section>
-    <p class="ct-where">Based in the Boston area during the school year, and in Redmond, Washington otherwise. Happy to grab coffee around Boston.</p>
+      <p>Whether it's an internship, NetNote at your event, a workshop for your club or something you're building with AI, I'd love to hear from you. Email is the fastest way to reach me.</p>
+      <p class="ct-where">Boston area during the school year<br>Redmond, Washington otherwise</p>
+    </div>
+    <ul class="ct-rows" id="ctrows"></ul>
   </div>
 </main>
 
@@ -518,13 +512,15 @@ document.getElementById("mini").innerHTML = MINI.map(([t,d])=>`<div><h3>${esc(t)
 document.getElementById("cta").innerHTML = contact() + `<a href="#about">About me</a>`;
 document.getElementById("cta2").innerHTML = contact();
 document.getElementById("foot").innerHTML = `<span style="display:inline-flex;align-items:center;min-height:44px">${esc(ME.email)}</span>` + contact();
-const CARDS = [
- ["Email", ME.email, "The best way to reach me.", `<a class="ct-btn pri" href="mailto:${esc(ME.email)}">Email me</a><button class="ct-btn cp" type="button" data-copy="${esc(ME.email)}">Copy</button>`],
- ["LinkedIn", "linkedin.com/in/barmerin", "Connect or message me there.", `<a class="ct-btn" href="${esc(ME.linkedin)}" target="_blank" rel="noopener">Open LinkedIn</a>`],
- ["NetNote and events", "bar@netnoteapp.com", "For NetNote partnerships and running it at your event.", `<a class="ct-btn" href="mailto:bar@netnoteapp.com">Email NetNote</a><button class="ct-btn cp" type="button" data-copy="bar@netnoteapp.com">Copy</button>`],
- ["Resume and code", "github.com/BarTheGreat", "My resume, and the code behind some of these projects.", `<button class="ct-btn sl rs" type="button" data-deck="resume" data-n="1" data-t="Resume" data-portrait="1" data-pdf="${esc(ME.resumePdf)}">View resume</button><a class="ct-btn" href="${esc(ME.github)}" target="_blank" rel="noopener">GitHub</a>`]
+const ARR = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ROWS = [
+ ["Email", ME.email, `mailto:${ME.email}`, ME.email],
+ ["LinkedIn", "in/barmerin", ME.linkedin, ""],
+ ["NetNote", "bar@netnoteapp.com", "mailto:bar@netnoteapp.com", "bar@netnoteapp.com"],
+ ["GitHub", "BarTheGreat", ME.github, ""],
 ];
-document.getElementById("ctgrid").innerHTML = CARDS.map(([t,v,d,b])=>`<div class="ct-card"><span class="ct-k">${esc(t)}</span><span class="ct-v">${esc(v)}</span><p>${esc(d)}</p><div class="ct-b">${b}</div></div>`).join("");
+document.getElementById("ctrows").innerHTML = ROWS.map(([k,v,u,cp])=>`<li><a class="ct-row" href="${esc(u)}"${u.startsWith("http")?' target="_blank" rel="noopener"':""}><span class="ct-k">${esc(k)}</span><span class="ct-v">${esc(v).replace("@","<wbr>@")}</span><span class="ct-a">${ARR}</span></a>${cp?`<button class="cp" type="button" data-copy="${esc(cp)}">Copy</button>`:`<span class="cp-sp"></span>`}</li>`).join("")
+ + `<li><button class="ct-row sl rs" type="button" data-deck="resume" data-n="1" data-t="Resume" data-portrait="1" data-pdf="${esc(ME.resumePdf)}"><span class="ct-k">Resume</span><span class="ct-v">View my resume</span><span class="ct-a">${ARR}</span></button><span class="cp-sp"></span></li>`;
 document.addEventListener("click", async e => { const c = e.target.closest(".cp"); if (!c) return;
   const v = c.dataset.copy; let ok = false;
   try { await navigator.clipboard.writeText(v); ok = true; } catch(_) { const t=document.createElement("textarea"); t.value=v; t.style.position="fixed"; t.style.opacity="0"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); }
