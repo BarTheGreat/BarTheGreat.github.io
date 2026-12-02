@@ -64,8 +64,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6p
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(18px,2.4vw,28px);padding-bottom:clamp(48px,7vw,88px)}
 .tile{display:block;text-decoration:none}
 .tile.wide .cover.cimg,.cover.cimg{padding:0;aspect-ratio:auto;min-height:0;display:block}
-.cover.cimg img{display:block;width:100%;height:auto;transition:transform .5s ease}
-.tile:hover .cover.cimg img{transform:scale(1.015)}
+.cover.cimg img{display:block;width:100%;height:auto}
+.cover.cimg .cph{position:absolute;height:auto;filter:drop-shadow(0 14px 22px rgba(60,30,110,.22));transition:transform .45s ease}
+.tile:hover .cover.cimg .cph{transform:translateY(-8px)}
 .tile.wide{grid-column:1/-1}
 .cover{position:relative;background:var(--t);border-radius:14px;aspect-ratio:3/2;overflow:hidden;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between}
 .tile.wide .cover{aspect-ratio:auto;min-height:clamp(260px,30vw,340px)}
@@ -364,7 +365,7 @@ const P = [
  {id:"netnote",
   shots:[{src:"shots/netnote/record.jpg",cap:"Record a voice note right after the conversation, or type it.",ph:1},{src:"shots/netnote/contact.jpg",cap:"AI turns the note into a contact: who they are, what you talked about and what's next.",ph:1},{src:"shots/netnote/draft.jpg",cap:"A follow-up email or LinkedIn message, drafted and ready to send.",ph:1},{src:"shots/netnote/reminders.jpg",cap:"Reminders for everything you said you'd do.",ph:1},{src:"shots/netnote/directory.jpg",cap:"Conference Mode: see and search everyone at the event.",ph:1},{src:"shots/netnote/organizer.jpg",cap:"The organizer's live dashboard during an event: notes, connections and who has joined, updating as it happens."},{src:"shots/netnote/people.jpg",cap:"Your whole network on the web app, synced with your phone."}],
   hero:{desk:5,phones:[0,1]}, sample:"Screens show sample data.",
-  coverImg:"shots/netnote/cover.jpg", name:"NetNote", kind:"Voice-first networking app", t:"#efeafe", a:"#6d28d9", wide:true, yr:"2026", status:"Live", loom:"",
+  coverImg:"shots/netnote/cover-bg.jpg", coverPh:{src:"shots/netnote/cover-phones.png",l:42.17,t:13.18,w:48.47}, name:"NetNote", kind:"Voice-first networking app", t:"#efeafe", a:"#6d28d9", wide:true, yr:"2026", status:"Live", loom:"",
   one:"The one place for everyone you meet. Record a quick voice note after a conversation, and NetNote turns it into a contact, reminds you to follow up and writes the message.",
   tags:["Live on iOS and Android","Bentley E-Hub incubator","Co-founder and CEO"],
   why:["The first time I went to a real conference, I met a lot of incredible people. Founders, investors, people doing exactly what I wanted to do. I wanted to keep every one of those conversations going and send each person a follow-up that actually meant something.", "So I tried. Between conversations I typed names into my Notes app with a line about what we talked about. By the end of the day the notes were a mess, and by the time I got home I couldn't remember who half of those people were. I barely followed up with anyone, and nothing came out of the conversations I was most excited about.", "I knew there had to be a better way, and when I looked, there wasn't one. LinkedIn tells you who someone is, but not how you met them, what you talked about or what you said you'd send. So I started building it."],
@@ -469,7 +470,7 @@ const peek = p => {
   if (s[0].ph) return `<div class="phones">${s.filter(x=>x.ph).slice(0,p.wide?3:2).map(x=>`<img src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>`;
   return `<div class="peek"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(s[0].src)}" alt="" loading="lazy"></div>`;
 };
-const cover = p => p.coverImg ? `<div class="cover cimg"><img src="${esc(p.coverImg)}" alt="${esc(p.name)}, ${esc(p.kind)}"></div>` : `<div class="cover${(p.shots||[]).length?" has":""}${(p.shots||[])[0]?.ph?" ph":""}" style="--t:${p.t};--a:${p.a}"><span class="yr">${esc(p.status)}, ${esc(p.yr)}</span><div class="nm"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>${peek(p)}</div>`;
+const cover = p => p.coverImg ? `<div class="cover cimg"><img src="${esc(p.coverImg)}" alt="${esc(p.name)}, ${esc(p.kind)}">${p.coverPh?`<img class="cph" src="${esc(p.coverPh.src)}" alt="" style="left:${p.coverPh.l}%;top:${p.coverPh.t}%;width:${p.coverPh.w}%">`:""}</div>` : `<div class="cover${(p.shots||[]).length?" has":""}${(p.shots||[])[0]?.ph?" ph":""}" style="--t:${p.t};--a:${p.a}"><span class="yr">${esc(p.status)}, ${esc(p.yr)}</span><div class="nm"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>${peek(p)}</div>`;
 document.getElementById("grid").innerHTML = P.map(p=>`<a class="tile${p.wide?" wide":""}" href="#${p.id}">${cover(p)}<div class="cap"><p>${esc(p.one)}</p><span class="go">Read more &rarr;</span></div></a>`).join("");
 document.getElementById("wlist").innerHTML = WORKSHOPS.map(w=>`<div class="wrow"><span class="d">${esc(w.d)}</span><div><h3>${esc(w.t)}</h3><p class="m">${esc(w.m)}</p><p class="x">${esc(w.x)}</p>${w.deck?`<div class="wbtns"><button class="sl" type="button" data-deck="${esc(w.deck)}" data-n="${w.n}" data-t="${esc(w.t)}" data-pdf="${esc(w.pdf||"")}" aria-label="View the slides for ${esc(w.t)}, ${w.n} slides">View the slides <span aria-hidden="true">${w.n}</span></button>${HOSTED&&w.pdf?`<a class="dl" href="${esc(w.pdf)}" download>Download PDF</a>`:""}</div>`:""}</div></div>`).join("");
 document.getElementById("mini").innerHTML = MINI.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
