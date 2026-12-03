@@ -52,12 +52,10 @@ nav .links a{color:var(--soft)}
 nav .links a:hover,nav .links a.on{color:var(--ink)}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 .intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start;padding-block:clamp(32px,6vw,80px) clamp(32px,5vw,56px)}
-.intro h1{position:relative;width:fit-content;max-width:100%;background:#f3f2ef;border-radius:6px 26px 26px 26px;padding:clamp(14px,1.8vw,20px) clamp(18px,2.4vw,28px);margin:clamp(8px,1.4vw,18px) 0 0;font-size:clamp(26px,3.2vw,38px);line-height:1.15}
-.intro h1::before{content:"";position:absolute;left:-11px;top:0;width:22px;height:20px;background:#f3f2ef;clip-path:polygon(100% 0,0 0,100% 100%)}
 .photo{width:clamp(120px,14vw,176px);aspect-ratio:1;border-radius:50%;background:var(--panel);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-weight:500;font-size:clamp(22px,2.6vw,30px)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo.big{width:100%;max-width:300px;aspect-ratio:4/5;border-radius:18px;font-size:56px}
-.intro h1{font-weight:500}
+.intro h1{font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.12}
 .intro h1+p{margin-top:clamp(18px,2.4vw,26px)}
 .intro p{font-size:18px;color:var(--soft);max-width:58ch;margin-top:14px}
 .intro p strong{color:var(--ink);font-weight:500}
@@ -72,6 +70,14 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6p
 .cover.hcv .cph{position:absolute;height:auto;filter:drop-shadow(0 14px 22px rgba(20,70,50,.2));transform:translateY(10px);transition:transform .45s ease}
 .tile:hover .cover.hcv .cph{transform:translateY(0)}
 .cover.hcv .nm{position:relative;z-index:1;max-width:40%}
+.tile.wide .cover.hcv{aspect-ratio:1570/842;min-height:0}
+.tile.wide .cover.hcv .nm h3{font-size:clamp(34px,4.4vw,56px)}
+.tile.wide .cover.hcv .nm span{font-size:clamp(17px,1.6vw,21px);max-width:none}
+.tile.wide .cover.hcv .nm{max-width:45%}
+.band.heroimg{padding:0;overflow:hidden;background:var(--t)}
+.band.heroimg img{display:block;width:100%;height:auto}
+.cs-2{padding-top:0}
+.lookw+.cs-2{padding-top:clamp(28px,4vw,44px)}
 .cover.hcv .nm span{text-wrap:balance;max-width:11em}
 .cover.cimg{container-type:inline-size}
 .cover.cimg .ctag{position:absolute;left:10.1%;top:9.7%;font-size:2.28cqw;line-height:1;color:#6a3fc4;font-weight:400;letter-spacing:-.005em;white-space:nowrap}
@@ -128,7 +134,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6p
 .lookw .dks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .gnote{color:var(--soft);font-size:14px;margin:-4px 0 14px}
 .look .note{color:var(--soft);font-size:14px;margin:-4px 0 16px}
-.prow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.prow{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:16px;max-width:calc(var(--n,5) * 200px)}
 .prow figure,.look .dk{margin:0}
 .prow .gl{width:100%}
 .prow .gl img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 8px 22px rgba(20,20,30,.14),0 0 0 1px rgba(20,20,30,.05);transition:transform .3s}
@@ -289,8 +295,7 @@ a.video:hover span{text-decoration:underline;text-underline-offset:4px}
 .intro{grid-template-columns:92px minmax(0,1fr);column-gap:14px;row-gap:0;padding-block:14px 26px;align-items:center}
 .intro .photo{width:92px;font-size:22px}
 .intro>div:last-child{display:contents}
-.intro h1{font-size:21px;grid-column:2;padding:11px 15px;border-radius:5px 20px 20px 20px;margin-top:0;align-self:start}
-.intro h1::before{left:-9px;top:0;width:18px;height:16px}
+.intro h1{font-size:24px;grid-column:2}
 .intro p{grid-column:1/-1;font-size:16px;margin-top:14px}
 .intro .links-row{grid-column:1/-1;gap:0 20px;margin-top:8px}
 .cover{aspect-ratio:auto;min-height:190px}
@@ -305,6 +310,8 @@ a.video:hover span{text-decoration:underline;text-underline-offset:4px}
 .tile:not(.wide) .phones{left:0;right:0;top:150px;justify-content:center}
 .tile:not(.wide) .phones img{width:118px;border-radius:14px}
 .cover.hcv .cph{top:47%!important;left:37%!important}
+.tile.wide .cover.hcv{aspect-ratio:4/5}
+.tile.wide .cover.hcv .cph{left:2%!important;top:40%!important;width:100%!important}
 .cover.hcv .nm{max-width:100%}
 .phones img{width:118px;border-radius:16px}
 .phones img:nth-child(2){margin-top:18px}
@@ -424,8 +431,8 @@ const ME = { photo:"me-home.jpg", photoBig:"me-about.jpg", resumePdf:"resume/Bar
 const P = [
  {id:"netnote",
   shots:[{src:"shots/netnote/record.jpg",cap:"Record a voice note right after the conversation, or type it.",ph:1},{src:"shots/netnote/contact.jpg",cap:"AI turns the note into a contact: who they are, what you talked about and what's next.",ph:1},{src:"shots/netnote/draft.jpg",cap:"A follow-up email or LinkedIn message, drafted and ready to send.",ph:1},{src:"shots/netnote/reminders.jpg",cap:"Reminders for everything you said you'd do.",ph:1},{src:"shots/netnote/directory.jpg",cap:"Conference Mode: see and search everyone at the event.",ph:1},{src:"shots/netnote/organizer.jpg",cap:"The organizer's live dashboard during an event: notes, connections and who has joined, updating as it happens."},{src:"shots/netnote/people.jpg",cap:"Your whole network on the web app, synced with your phone."}],
-  hero:{desk:5,phones:[0,1]}, sample:"Screens show sample data.",
-  coverImg:"shots/netnote/cover-bg2.jpg", coverTag:"Live on iOS and Android, 2026", coverPh:{src:"shots/netnote/cover-phones.png",l:42.17,t:13.18,w:48.47}, name:"NetNote", kind:"Voice-first networking app", t:"#efeafe", a:"#6d28d9", wide:true, yr:"2026", status:"Live", loom:"",
+  sample:"Screens show sample data.",
+  coverBg:"shots/netnote/cover-clean.jpg", coverPh:{src:"shots/netnote/cover-phones.png",l:42.17,t:13.18,w:48.47}, heroImg:"shots/netnote/hero.jpg", name:"NetNote", kind:"Voice-first networking app", t:"#efeafe", a:"#6d28d9", wide:true, yr:"2026", status:"Live on iOS and Android", loom:"",
   one:"The one place for everyone you meet. Record a quick voice note after a conversation, and NetNote turns it into a contact, reminds you to follow up and writes the message.",
   tags:["Live on iOS and Android","Bentley E-Hub incubator","Co-founder and CEO"],
   why:["The first time I went to a real conference, I met a lot of incredible people. Founders, investors, people doing exactly what I wanted to do. I wanted to keep every one of those conversations going and send each person a follow-up that actually meant something.", "So I tried. Between conversations I typed names into my Notes app with a line about what we talked about. By the end of the day the notes were a mess, and by the time I got home I couldn't remember who half of those people were. I barely followed up with anyone, and nothing came out of the conversations I was most excited about.", "I knew there had to be a better way, and when I looked, there wasn't one. LinkedIn tells you who someone is, but not how you met them, what you talked about or what you said you'd send. So I started building it."],
@@ -598,6 +605,7 @@ const paras = a => (a||[]).map(t=>`<p>${esc(t)}</p>`).join("");
 const sec = (h,a) => a && a.length ? `<section><h2>${h}</h2>${paras(a)}</section>` : "";
 function heroHTML(p){
   const s = p.shots||[];
+  if (p.heroImg) return `<div class="band heroimg"><img src="${esc(p.heroImg)}" alt="${esc(p.name)} on iPhone"></div>`;
   if (!s.length) return `<div class="band">${MARK[p.id](p.a)}</div>`;
   if (p.hero) { const btn=(i,c)=>`<button class="gl ${c}" type="button" data-p="${p.id}" data-i="${i}" aria-label="Open screenshot: ${esc(s[i].cap)}">${c==="frame"?`<span class="bar"><i></i><i></i><i></i></span>`:""}<img src="${esc(s[i].src)}" alt="${esc(s[i].cap)}"></button>`;
     return `<div class="band shotband combo"><div class="cb">${btn(p.hero.desk,"frame")}<div class="ov">${p.hero.phones.map(i=>btn(i,"pp")).join("")}</div></div></div>`; }
@@ -607,9 +615,9 @@ function heroHTML(p){
 function galleryHTML(p){
   const s = p.shots||[];
   if (s.length < 2) return "";
-  if (p.hero) { const ph=s.map((x,i)=>[x,i]).filter(([x])=>x.ph), dk=s.map((x,i)=>[x,i]).filter(([x])=>!x.ph);
-    return `<section class="look"><h2>A closer look</h2>${p.sample?`<p class="note">${esc(p.sample)}</p>`:""}<div class="prow">${ph.map(([x,i])=>`<figure><button class="gl" type="button" data-p="${p.id}" data-i="${i}" aria-label="Open screenshot: ${esc(x.cap)}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></button><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div><div class="dks">${dk.map(([x,i])=>`<figure class="dk"><button class="gl frame" type="button" data-p="${p.id}" data-i="${i}" aria-label="Open screenshot: ${esc(x.cap)}"><span class="bar"><i></i><i></i><i></i></span><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></button><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div></section>`; }
-  return `<section><h2>Screens</h2>${p.sample?`<p class="note gnote">${esc(p.sample)}</p>`:""}<div class="gal">${s.map((x,i)=>`<figure><button class="gl${x.ph?" tall":""}" type="button" data-p="${p.id}" data-i="${i}" aria-label="Open screenshot: ${esc(x.cap)}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></button><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div></section>`;
+  const ph=s.map((x,i)=>[x,i]).filter(([x])=>x.ph), dk=s.map((x,i)=>[x,i]).filter(([x])=>!x.ph);
+  const fig=([x,i],frame)=>`<figure${frame?' class="dk"':""}><button class="gl${frame?" frame":""}" type="button" data-p="${p.id}" data-i="${i}" aria-label="Open screenshot: ${esc(x.cap)}">${frame?`<span class="bar"><i></i><i></i><i></i></span>`:""}<img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></button><figcaption>${esc(x.cap)}</figcaption></figure>`;
+  return `<section class="look"><h2>A closer look</h2>${p.sample?`<p class="note">${esc(p.sample)}</p>`:""}${ph.length?`<div class="prow" style="--n:${Math.min(ph.length,5)}">${ph.map(x=>fig(x,false)).join("")}</div>`:""}${dk.length?`<div class="dks">${dk.map(x=>fig(x,true)).join("")}</div>`:""}</section>`;
 }
 function caseHTML(p){
   const nx = P[(P.indexOf(p)+1)%P.length];
@@ -622,17 +630,21 @@ function caseHTML(p){
     <div class="story">
      ${sec("Why I built it",p.why)}
      ${sec("What it is",p.what)}
-     ${p.steps?`<section><h2>How it works</h2><ol>${p.steps.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("")}</ol></section>`:""}
-     ${p.did?`<section><h2>What I did</h2><div class="did">${p.did.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div></section>`:""}
-     ${p.hero?"":galleryHTML(p)}
-     ${p.stack&&p.stack.length?`<section><h2>How it's built</h2><div class="stack">${p.stack.map(([t,k,d])=>`<div class="tool"><div><b>${esc(t)}</b><span>${esc(k)}</span></div><p>${esc(d)}</p></div>`).join("")}</div></section>`:""}
-     ${p.call?`<div class="call"><h2>A call I made</h2><p>${esc(p.call)}</p></div>`:""}
-     ${sec("Where it stands",p.now)}
     </div>
     <aside class="facts show"><dl>${p.facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
      ${p.links.length?`<div class="links-row">${p.links.map(([l,u])=>ext(l,u)).join("")}</div>`:""}</aside>
    </div>
-   ${p.hero?`<div class="lookw">${galleryHTML(p)}</div>`:""}
+   ${(p.shots||[]).length>1?`<div class="lookw">${galleryHTML(p)}</div>`:""}
+   <div class="cs-body cs-2">
+    <div class="story">
+     ${p.steps?`<section><h2>How it works</h2><ol>${p.steps.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("")}</ol></section>`:""}
+     ${p.did?`<section><h2>What I did</h2><div class="did">${p.did.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div></section>`:""}
+     ${p.stack&&p.stack.length?`<section><h2>How it's built</h2><div class="stack">${p.stack.map(([t,k,d])=>`<div class="tool"><div><b>${esc(t)}</b><span>${esc(k)}</span></div><p>${esc(d)}</p></div>`).join("")}</div></section>`:""}
+     ${p.call?`<div class="call"><h2>A call I made</h2><p>${esc(p.call)}</p></div>`:""}
+     ${sec("Where it stands",p.now)}
+    </div>
+    <div></div>
+   </div>
    <a class="next" href="#${nx.id}"><span><small>Next project</small><strong>${esc(nx.name)}</strong></span><span class="arr">&rarr;</span></a>
   </div>`;
 }
