@@ -347,6 +347,15 @@ footer .links-row{flex-direction:row;flex-wrap:wrap;gap:0 20px}
 footer .links-row>span{flex-basis:100%}
 .vw-hint{display:block}
 }
+/* phone pass: one-line nav, no clipped phone heroes */
+@media(max-width:420px){nav{flex-wrap:nowrap;gap:0 10px}nav .me{white-space:nowrap}nav .links{gap:0 14px;flex-wrap:nowrap}}
+@media(max-width:640px){
+.band.shotband.phs{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 24px;gap:14px;scrollbar-width:none}
+.band.shotband.phs::-webkit-scrollbar{display:none}
+.phs .gl{flex:0 0 auto;scroll-snap-align:center}
+.phs .gl img{width:min(46vw,180px)}
+.yth{border-radius:12px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -362,7 +371,7 @@ footer .links-row>span{flex-basis:100%}
       <div class="photo" id="photo-s">BS</div>
       <div>
         <h1>Hi, I'm Bar.<br>Here's what I've been building.</h1>
-        <p>I'm a junior at Bentley, and every project here started with a problem in my own life, like forgetting the people I met at my first conference, or spending hours on hold with my insurance. Each one is at a different stage. Some stayed prototypes, and one became a company with over 1,000 users: <strong>NetNote</strong>.</p>
+        <p>I'm a junior at Bentley, and every project here started with a problem in my own life, like forgetting the people I met at my first conference, or spending hours on hold with my insurance. Each one is at a different stage. Some stayed prototypes, and one became a company: <strong>NetNote</strong>, which ran as the main networking tool at a 350-person conference.</p>
         <div class="links-row" id="cta"></div>
       </div>
     </header>
@@ -449,7 +458,7 @@ const P = [
   did:[["Product and code","I started NetNote and built it from the ground up with my brother. I designed the product and wrote most of the code, across the phone apps, the web app, Conference Mode and the organizer dashboard."],["The AI","I wrote all of the AI prompts and workflows: turning a rambling voice note into a clean contact, pulling out follow-ups and due dates, and drafting messages that sound like you."],["The company","I run the business: the App Store and Google Play launches, pricing, partnerships with event organizers, a Campus Lead program for students at other schools, and pitching, which got NetNote into Bentley's E-Hub incubator with funding."]],
   steps:[["Meet someone.", "Have the conversation normally, with your phone in your pocket."], ["Record a short summary.", "Right after, say who they are, what they do, what you talked about and what you want to do next."], ["Get a contact card.", "AI writes the card with a short summary, tags and follow-ups, and helps you find them on LinkedIn."], ["Follow up.", "NetNote reminds you and drafts a LinkedIn message and an email from what you said."], ["Go back to it.", "Search everyone you've met, and listen to the original voice note whenever you need it."]],
   call:"You record after the conversation, never during it. Pulling out your phone while someone is talking to you kills the moment, so NetNote stays out of the way until you're done.",
-  now:["NetNote has over 1,000 users. It ran as the main networking tool at a 350-person conference, and has since been the official networking tool at events at Bentley and CU Boulder. It's in Bentley's E-Hub incubator and has received funding from Bentley.", "Since then I've shipped the organizer dashboard and the AI connector. Next up is syncing with CRMs, reminders, Outlook and LinkedIn."],
+  now:["NetNote ran as the main networking tool at a 350-person conference, and has since been the official networking tool at events at Bentley and CU Boulder. It's in Bentley's E-Hub incubator and has received funding from Bentley.", "Since then I've shipped the organizer dashboard and the AI connector. Next up is syncing with CRMs, reminders, Outlook and LinkedIn."],
   stack:[["TypeScript and Vite","Front end","One codebase for the web, iOS and Android apps."],["Capacitor","Mobile","Wraps the web app as native iOS and Android apps, with the microphone and notifications."],["Deepgram","Speech-to-text API","Turns the voice note into text."],["Gemini","AI model API","Turns the transcript into a contact card and drafts follow-up emails and LinkedIn messages."],["Supabase","Database and logins","Stores accounts, contacts and events, and syncs them across devices, with offline support."],["Vercel","Hosting and serverless","Hosts the web app and the server functions that call Deepgram and Gemini."],["MCP server","AI connector","Lets you connect NetNote to Claude or ChatGPT and ask about your contacts, read-only."],["RevenueCat","Subscriptions","Handles Pro subscriptions on iOS and Android, synced to Supabase by webhook."],["PostHog","Analytics","Shows which features people use."]],
   facts:[["Role","Co-founder and CEO. I designed and built the product, wrote the AI and most of the code, and run the business"],["Team","Two co-founders: me and my brother, Aur Shalev Merin"],["Platforms","iOS, Android and web"],["Backed by","Bentley E-Hub incubator, with funding"],["When","January 2026 to now"]],
   links:[["netnoteapp.com","https://www.netnoteapp.com"],["Download the app","https://www.netnoteapp.com/download-app"]]},
@@ -516,7 +525,7 @@ const MINI = [
  ["Café concept site","A redesigned website I pitched in person to a Waltham coffee shop."]
 ];
 const JOBS = [
- ["Co-founder and CEO","NetNote","Jan 2026 to present","Built and launched a voice-first AI networking app on iOS and Android: designed the product, wrote all of its AI and most of the code, and run the business. Grew it to over 1,000 users, ran it as the main networking tool at a 350-person conference, and pitched our way into Bentley's E-Hub Incubator with funding."],
+ ["Co-founder and CEO","NetNote","Jan 2026 to present","Built and launched a voice-first AI networking app on iOS and Android: designed the product, wrote all of its AI and most of the code, and run the business. Ran it as the main networking tool at a 350-person conference, and pitched our way into Bentley's E-Hub Incubator with funding."],
  ["Tutor","Bentley University CIS Sandbox","Sep 2025 to present","Design and teach a workshop every semester on applied AI, vibe coding and automation. Built an Excel mini course for incoming Finance students with the CS and Finance department chairs."],
  ["Intern, Digital Customer Strategy","Deloitte Digital, Tel Aviv","Jun to Aug 2026","Framed GenAI use cases and the business case for a major Israeli retailer's data platform. Wrote five Hebrew sessions of a GenAI playbook used to train teams at a top Israeli bank, and built AI onboarding for new consultants that's now used across Deloitte Digital Israel."],
  ["Extern","Deloitte, Boston","Jan to May 2026","Owned the delivery robotics use cases in a team white paper on service robots in healthcare, built its cost and ROI section, and presented the findings to Deloitte professionals."]
