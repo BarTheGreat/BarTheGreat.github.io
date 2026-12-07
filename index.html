@@ -98,7 +98,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6p
 .peek{position:absolute;left:9%;right:9%;top:44%;border-radius:10px 10px 0 0;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(20,20,30,.16),0 0 0 1px rgba(20,20,30,.06);transition:transform .45s ease}
 .peek .bar,.frame .bar{display:flex;align-items:center;gap:5px;height:18px;padding:0 9px;background:#f3f3f1;border-bottom:1px solid #e6e6e3}
 .peek .bar i,.frame .bar i{width:7px;height:7px;border-radius:50%;background:#d6d6d2}
-.peek img{display:block;width:100%;height:auto}
+.peek img,.peek video{display:block;width:100%;height:auto}
+.peek video{aspect-ratio:16/10;object-fit:cover;background:#f3f3f1}
+.cover{overflow:clip}
 .tile:hover .peek{transform:translateY(-6px)}
 .cover.ph{justify-content:space-between}
 .cover.ph .nm{max-width:48%}
@@ -477,7 +479,7 @@ const P = [
   facts:[["Role","Built it myself"],["When","October 2026"]],
   links:[["Code on GitHub","https://github.com/BarTheGreat/handled"]]},
  {id:"alma",
-  shots:[{src:"shots/alma/studio.jpg",cap:"After \"I like Star Wars\": the stylist placed 8 real products in the 3D room and kept it $412 under budget."},{src:"shots/alma/night.jpg",cap:"Night mode: every glow comes from something in the room."},{src:"shots/alma/walk.jpg",cap:"Walk In: look around the room in first person."},{src:"shots/alma/setup.jpg",cap:"Step 1: pick your school, hall and room. Bentley's housing rules are checked for you."}], mp4:"video/almastyle.mp4", poster:"video/almastyle.jpg", name:"AlmaStyle", kind:"AI dorm room stylist", t:"#fff3c9", a:"#8a6400", yr:"2026", status:"Hackathon winner", loom:"",
+  shots:[{src:"shots/alma/studio.jpg",cap:"After \"I like Star Wars\": the stylist placed 8 real products in the 3D room and kept it $412 under budget."},{src:"shots/alma/night.jpg",cap:"Night mode: every glow comes from something in the room."},{src:"shots/alma/walk.jpg",cap:"Walk In: look around the room in first person."},{src:"shots/alma/setup.jpg",cap:"Step 1: pick your school, hall and room. Bentley's housing rules are checked for you."}], mp4:"video/almastyle.mp4", poster:"video/almastyle.jpg", pv:"video/pv-almastyle", name:"AlmaStyle", kind:"AI dorm room stylist", t:"#fff3c9", a:"#8a6400", yr:"2026", status:"Hackathon winner", loom:"",
   one:"Design your actual dorm room in 3D before move-in, with an AI stylist that works within your budget.",
   tags:["Won the Google Antigravity Hackathon","Built in one day"],
   why:["Most students move into a room they've never seen. They guess at what will fit and what they'll need, and end up buying things that don't work.","The hackathon challenge was to solve a real problem students have, and this is one almost everyone runs into."],
@@ -488,7 +490,7 @@ const P = [
   facts:[["My role","Led the build, directing the AI coding agents"],["Team","Michael Fabiano Jr., Michael Shehata, Thomas Solarino and me"],["When","October 2026"]],
   links:[["Code on GitHub","https://github.com/BarTheGreat/almastyle"]]},
  {id:"albumint",
-  shots:[{src:"shots/albumint/photographer.jpg",cap:"Photographer view: a labeled album ready to license, with every on-chain transaction on the right."},{src:"shots/albumint/labeler.jpg",cap:"Labeler view: accepted labels earn back the stake plus a share of each sale."},{src:"shots/albumint/buyer.jpg",cap:"AI buyer view: a 12-month license gives access to the dataset."},{src:"shots/albumint/wallets.jpg",cap:"Wallets: who earned what, and proof the contract holds everything it owes."}], mp4:"video/albumint.mp4", poster:"video/albumint.jpg", name:"Albumint", kind:"Photo licensing for AI", t:"#e3f1fa", a:"#1d6a92", yr:"2026", status:"Prototype", loom:"",
+  shots:[{src:"shots/albumint/photographer.jpg",cap:"Photographer view: a labeled album ready to license, with every on-chain transaction on the right."},{src:"shots/albumint/labeler.jpg",cap:"Labeler view: accepted labels earn back the stake plus a share of each sale."},{src:"shots/albumint/buyer.jpg",cap:"AI buyer view: a 12-month license gives access to the dataset."},{src:"shots/albumint/wallets.jpg",cap:"Wallets: who earned what, and proof the contract holds everything it owes."}], mp4:"video/albumint.mp4", poster:"video/albumint.jpg", pv:"video/pv-albumint", name:"Albumint", kind:"Photo licensing for AI", t:"#e3f1fa", a:"#1d6a92", yr:"2026", status:"Prototype", loom:"",
   one:"A marketplace where anyone can license photo albums to AI companies, and the people who label them get paid too.",
   tags:["Working prototype","Course project"],
   why:["AI companies need large sets of labeled photos, and the people who took those photos usually get nothing when their work trains a model."],
@@ -555,10 +557,19 @@ const peek = p => {
   const s = p.shots||[];
   if (!s.length) return MARK[p.id](p.a);
   if (s[0].ph) return `<div class="phones">${s.filter(x=>x.ph).slice(0,p.wide?3:2).map(x=>`<img src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>`;
+  if (p.pv) return `<div class="peek"><div class="bar"><i></i><i></i><i></i></div><video class="pvv" src="${esc(p.pv)}.mp4" poster="${esc(p.pv)}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>`;
   return `<div class="peek"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(s[0].src)}" alt="" loading="lazy"></div>`;
 };
 const cover = p => p.coverBg ? `<div class="cover has hcv" style="--t:${p.t};--a:${p.a};background-image:url(${esc(p.coverBg)})"><span class="yr">${esc(p.status)}, ${esc(p.yr)}</span><div class="nm"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div><img class="cph" src="${esc(p.coverPh.src)}" alt="" style="left:${p.coverPh.l}%;top:${p.coverPh.t}%;width:${p.coverPh.w}%"></div>` : p.coverImg ? `<div class="cover cimg"><img src="${esc(p.coverImg)}" alt="${esc(p.name)}, ${esc(p.kind)}">${p.coverTag?`<span class="ctag">${esc(p.coverTag)}</span>`:""}${p.coverPh?`<img class="cph" src="${esc(p.coverPh.src)}" alt="" style="left:${p.coverPh.l}%;top:${p.coverPh.t}%;width:${p.coverPh.w}%">`:""}</div>` : `<div class="cover${(p.shots||[]).length?" has":""}${(p.shots||[])[0]?.ph?" ph":""}" style="--t:${p.t};--a:${p.a}"><span class="yr">${esc(p.status)}, ${esc(p.yr)}</span><div class="nm"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>${peek(p)}</div>`;
 document.getElementById("grid").innerHTML = P.map(p=>`<a class="tile${p.wide?" wide":""}" href="#${p.id}">${cover(p)}<div class="cap"><p>${esc(p.one)}</p><span class="go">Read more &rarr;</span></div></a>`).join("");
+/* card clips: play on hover with a mouse, or while on screen on a phone */
+(()=>{ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  document.querySelectorAll("#grid .pvv").forEach(v=>{ v.muted = true; const t = v.closest(".tile"), go = ()=>v.play().catch(()=>{});
+    if (fine) { t.addEventListener("mouseenter", go); t.addEventListener("mouseleave", ()=>v.pause()); }
+    else new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>=.6?go():v.pause()),{threshold:[0,.6]}).observe(v);
+  });
+})();
 document.getElementById("wlist").innerHTML = WORKSHOPS.map(w=>`<div class="wrow"><span class="d">${esc(w.d)}</span><div><h3>${esc(w.t)}</h3><p class="m">${esc(w.m)}</p><p class="x">${esc(w.x)}</p>${w.deck?`<div class="wbtns"><button class="sl" type="button" data-deck="${esc(w.deck)}" data-n="${w.n}" data-t="${esc(w.t)}" data-pdf="${esc(w.pdf||"")}" aria-label="View the slides for ${esc(w.t)}, ${w.n} slides">View the slides <span aria-hidden="true">${w.n}</span></button>${HOSTED&&w.pdf?`<a class="dl" href="${esc(w.pdf)}" download>Download PDF</a>`:""}</div>`:""}</div></div>`).join("");
 document.getElementById("mini").innerHTML = MINI.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
 document.getElementById("cta").innerHTML = contact() + `<a href="#about">About me</a>`;
